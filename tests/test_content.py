@@ -22,13 +22,13 @@ class NewsContentTests(unittest.TestCase):
                 target = fixture / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)
-            home = {
-                "selected_publications": ["werewolf"],
-                "research": {"interests": []},
-                "news": [news],
-            }
             # JSON is valid YAML, so fixtures need no additional Python dependency.
-            (fixture / "_data/home.yml").write_text(json.dumps(home), encoding="utf-8")
+            (fixture / "index.md").write_text(
+                '---\n' + json.dumps({"selected_publications": ["werewolf"]}) + '\n---\n\nIntroduction.\n',
+                encoding="utf-8",
+            )
+            (fixture / "_data/news.yml").write_text(json.dumps([news]), encoding="utf-8")
+            (fixture / "_data/research.yml").write_text('[]', encoding="utf-8")
             return subprocess.run(
                 ["ruby", "-r", str(ROOT / "scripts/check_content.rb"),
                  "-e", "ContentChecks.check(ARGV.fetch(0))", str(fixture)],

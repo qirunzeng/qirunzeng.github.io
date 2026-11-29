@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff">
     {% capture page_title %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
-    {% assign page_description = page.description | default: site.description | strip_html | normalize_whitespace %}
+    {% assign page_description = page.description | default: site.data.profile.description | strip_html | normalize_whitespace %}
     <title>{{ page_title | escape }}</title>
     <meta name="description" content="{{ page_description | escape }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">

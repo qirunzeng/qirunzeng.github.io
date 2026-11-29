@@ -40,17 +40,30 @@ snapshot conflicts.
 
 ## Content
 
-- Personal details: `_data/profile.yml`
-- Homepage sections: `_data/home.yml`
-- Publications: `_data/publications.yml`
-- Teaching: `_data/teaching.yml`
+| Edit | Source | Rendered by |
+| --- | --- | --- |
+| Homepage introduction | `index.md`, ordinary Markdown below the front matter | `_layouts/home.html` |
+| Selected paper IDs/order and Service | `index.md`, front matter | `_layouts/home.html` |
+| Name, role, affiliation, default search description, contact links | `_data/profile.yml` | Shared layout and profile component |
+| News, newest first | `_data/news.yml` | `_includes/news.html`, used on the homepage and `/news/` |
+| Papers, authors, venues and resource links | `_data/publications.yml` | `publications.html` and `_includes/publication.html` |
+| Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
+| Reference research topics and their paper IDs | `_data/research.yml` | Content validation only |
 
-To choose the papers shown on the homepage, edit `selected_publications` in
-`_data/home.yml`. Each entry is a publication `id` from
-`_data/publications.yml`, and the list order controls the display order.
-Each research interest has a
-`papers` list; the first ID is its representative link and all IDs are validated.
-The homepage identity is read from `_data/profile.yml`.
+Write the two homepage introduction paragraphs together in `index.md`, using
+blank lines to separate paragraphs and ordinary Markdown for links. The homepage
+renders that body once, without combining research/advisor fields.
+The `selected_publications` list above it contains publication IDs from
+`_data/publications.yml`; list order controls homepage order. Service entries
+live beside that list because they belong to the homepage.
+
+The rendering chain is `index.md` → `_layouts/home.html` →
+`_layouts/default.html`. The homepage layout defines section order and markup;
+the default layout defines the shared header, sidebar, metadata and footer.
+`publications.html`, `teaching.html`, and `news.html` are the corresponding
+page entry points. `_includes/` contains reusable rendering components.
+Page-specific descriptions override the default description in `profile.yml`.
+`_config.yml` holds site/build settings and navigation.
 
 Each paper's `url` in `_data/publications.yml` is its shared paper address.
 The title uses it directly, and conference/arXiv badges use `paper: true`
@@ -69,7 +82,7 @@ instead of storing another URL:
 In News `text`, use Markdown references such as
 `[WEREWOLF][paper:werewolf]` or
 `[**Full paper title**][paper:werewolf]`. The News template resolves these
-references from publication IDs; no URL definitions belong in `_data/home.yml`.
+references from publication IDs; no URL definitions belong in `_data/news.yml`.
 Changing the paper's `url` updates its title, paper badges, and News links on
 the next build. Code links keep their own repository URLs, and DOI links are
 generated from the paper's `doi` identifier.
@@ -248,18 +261,16 @@ and reduced-motion support. The header is a solid surface, without glass,
 card shadows, or entrance animations.
 
 The homepage order is introduction, Selected Publications, Recent News,
-Service, and Programming. The introduction combines research and the current
-advisor in one paragraph, followed by academic background in another.
-`_data/home.yml` retains the research-interest descriptions and paper mappings
-for maintenance; these are not rendered as a separate homepage section.
-The three selected paper IDs and their order are maintained there as well.
+Service, and Programming. The two introduction paragraphs are authored together
+in `index.md`, followed by the sections rendered by the homepage layout.
+`_data/research.yml` retains the research-interest descriptions and paper mappings
+for reference. The three selected paper IDs and their order live in `index.md`.
 No one-line paper summaries or repeated Publications/Email buttons are shown.
 Teaching remains a separate page.
 
 News entries use required `text` for the full archive and optional `home_text`
-for the latest three homepage updates. The current entries use their full
-paper titles and complete news text on both pages. A missing or empty
-`home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
+for the latest three homepage updates. Both views read `_data/news.yml`.
+A missing or empty `home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
 are validated by the content check. The archive always retains complete news.
 Service displays one Reviewer label and a year/venue list. Programming is
 expanded by default, showing the handle, metrics, and update date;
@@ -303,10 +314,9 @@ The homepage introduction contains no citation metrics. Scholar visibility still
 uses the shared feature switch. Decorative number circles and timeline
 markers are removed.
 
-Email is available in the profile links as a Gmail web compose link, using
-the single `email` field in `_data/profile.yml`. It opens a new tab with the
-recipient prefilled and requires Gmail sign-in; visitors review and send the
-message themselves. The WeChat dialog retains native modal and keyboard
+Email is available in the profile links as a `mailto:` link, using
+the single `email` field in `_data/profile.yml`. The visitor's configured mail
+handler opens with the recipient prefilled. The WeChat dialog retains native modal and keyboard
 behavior, with an ordinary image link as its no-JavaScript fallback.
 
 Combined programming topics and languages use static SVG rings with text legends.

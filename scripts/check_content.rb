@@ -8,7 +8,9 @@ module ContentChecks
 
   def self.check(root = ROOT)
     publications = YAML.load_file(File.join(root, "_data/publications.yml"))
-    home = YAML.load_file(File.join(root, "_data/home.yml"))
+    home = YAML.load_file(File.join(root, "index.md"))
+    news = YAML.load_file(File.join(root, "_data/news.yml"))
+    research = YAML.load_file(File.join(root, "_data/research.yml"))
     papers = %w[conference journal preprints].flat_map { |key| publications[key] || [] }
     ids = papers.map { |paper| paper.fetch("id") }
     errors = []
@@ -17,12 +19,12 @@ module ContentChecks
     selected = home.fetch("selected_publications")
     errors << "Duplicate selected publication IDs" unless selected.uniq == selected
     references = selected.dup
-    home.fetch("research").fetch("interests").each do |interest|
+    research.each do |interest|
       related = interest.fetch("papers")
       errors << "Research interest #{interest['title']} needs a nonempty, unique papers list" if related.empty? || related.uniq != related
       references.concat(related)
     end
-    home.fetch("news").each do |item|
+    news.each do |item|
       %w[text home_text].each do |field|
         next if field == "home_text" && !item.key?(field)
         value = item[field]
