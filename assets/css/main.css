@@ -16,11 +16,6 @@
   --accent-soft: #e9f1f5;
   --hover: #edf0f2;
   --selection: #deeaf0;
-  --chart-bar: #607e8e;
-  --chart-secondary: #994d00;
-  --chart-tertiary: #8055b4;
-  --chart-green: #11693f;
-  --chart-red: #c9342f;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --content-width: 1120px;
   --sidebar-width: 12.5rem;
@@ -68,11 +63,6 @@
   --accent-soft: #263d48;
   --hover: #303030;
   --selection: #38393b;
-  --chart-bar: #8eafbf;
-  --chart-secondary: #ffc48a;
-  --chart-tertiary: #c7a3ee;
-  --chart-green: #32d583;
-  --chart-red: #ff6961;
 }
 
 /* Base elements and keyboard access. */
@@ -317,18 +307,11 @@ button, a {
   place-items: center;
   color: var(--muted);
 }
-.profile__fact-icon svg, .profile__link-icon svg, .programming-account-icon svg {
+.profile__fact-icon svg, .profile__link-icon svg {
   width: var(--space-4);
   height: var(--space-4);
   flex: none;
   fill: currentColor;
-}
-.atcoder-icon {
-  display: block;
-  width: var(--space-4);
-  height: var(--space-4);
-  background: currentColor;
-  mask: url('../images/atcoder.png') center / contain no-repeat;
 }
 .profile__links {
   display: grid;
@@ -361,7 +344,7 @@ button, a {
 }
 
 /* Shared headings, body text, and section rhythm. */
-.page-section, .home-extras {
+.page-section {
   margin-top: var(--section-gap);
 }
 .page-section--first {
@@ -370,7 +353,7 @@ button, a {
 .section-heading {
   margin-bottom: var(--space-3);
 }
-.section-heading h1, .section-heading h2, .home-intro h1, .programming-disclosure h2 {
+.section-heading h1, .section-heading h2, .home-intro h1 {
   margin: 0;
   color: var(--ink);
   font-weight: var(--weight-semibold);
@@ -381,7 +364,7 @@ button, a {
   font-size: var(--text-page);
   letter-spacing: -0.025em;
 }
-.section-heading h2, .programming-disclosure h2 {
+.section-heading h2 {
   font-size: var(--text-section);
 }
 .prose {
@@ -833,261 +816,6 @@ button, a {
   margin-top: var(--space-2);
 }
 
-/* Programming is secondary and entirely disclosed on request. */
-.programming-disclosure > summary, .programming-charts-disclosure > summary {
-  list-style: none;
-  cursor: pointer;
-}
-.programming-disclosure > summary::-webkit-details-marker, .programming-charts-disclosure > summary::-webkit-details-marker {
-  display: none;
-}
-.programming-disclosure h2 {
-  display: flex;
-  min-height: 32px;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-.programming-disclosure h2 span, .programming-charts-disclosure > summary span {
-  flex: none;
-  color: var(--muted);
-}
-.programming-disclosure[open] > summary span, .programming-charts-disclosure[open] > summary span {
-  transform: rotate(45deg);
-}
-.programming-panel {
-  margin-top: var(--space-4);
-}
-.programming-table-scroll {
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.programming-accounts {
-  width: 100%;
-  min-width: 17rem;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-.programming-account-column {
-  width: 40%;
-}
-.programming-accounts th, .programming-accounts td {
-  padding: var(--space-2) var(--space-1);
-  text-align: right;
-  vertical-align: top;
-}
-.programming-accounts thead th {
-  color: var(--muted);
-  font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-}
-.programming-accounts th:first-child {
-  padding-left: 0;
-  padding-right: var(--space-2);
-  text-align: left;
-}
-.programming-accounts td:last-child, .programming-accounts thead th:last-child {
-  padding-right: 0;
-}
-.programming-accounts td {
-  white-space: nowrap;
-  font-size: var(--text-body);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-}
-.programming-account:hover {
-  background: var(--hover);
-}
-.programming-handle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  white-space: nowrap;
-  color: var(--ink);
-  font-size: var(--text-body);
-  font-weight: var(--weight-semibold);
-}
-.programming-account-icon {
-  display: grid;
-  width: var(--space-4);
-  height: var(--space-4);
-  flex: none;
-  place-items: center;
-  color: var(--muted);
-}
-.programming-checked {
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
-  font-size: var(--text-meta);
-  font-weight: var(--weight-regular);
-}
-.programming-overview {
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
-  font-size: var(--text-meta);
-}
-.programming-charts-disclosure > summary {
-  margin-top: var(--space-6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 36px;
-  color: var(--ink-soft);
-  font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-}
-.programming-charts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-8);
-  padding-block: var(--space-4);
-}
-.programming-chart {
-  min-width: 0;
-}
-.programming-chart h3 {
-  margin: 0;
-  font-size: var(--text-body);
-  font-weight: var(--weight-semibold);
-}
-.programming-caption {
-  margin: var(--space-1) 0 var(--space-6);
-  color: var(--muted);
-  font-size: var(--text-meta);
-}
-.programming-legend, .programming-details ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.programming-details {
-  font-size: var(--text-meta);
-  color: var(--muted);
-}
-.programming-details summary {
-  padding-block: var(--space-2);
-  min-height: 36px;
-  cursor: pointer;
-}
-.programming-details li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-block: var(--space-1);
-  color: var(--ink-soft);
-}
-.programming-legend strong, .programming-details strong {
-  font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
-}
-.programming-donut-wrap {
-  position: relative;
-  width: 140px;
-  margin: 0 auto var(--space-6);
-}
-.programming-donut {
-  display: block;
-  width: 100%;
-  transform: rotate(-90deg);
-}
-.programming-donut circle {
-  fill: none;
-  stroke-width: 11;
-}
-.programming-donut-track {
-  stroke: var(--line);
-}
-.programming-slice {
-  stroke: var(--chart-color);
-}
-.programming-color-0 {
-  --chart-color: var(--accent);
-}
-.programming-color-1 {
-  --chart-color: var(--chart-bar);
-}
-.programming-color-2 {
-  --chart-color: var(--chart-secondary);
-}
-.programming-color-3 {
-  --chart-color: var(--chart-tertiary);
-}
-.programming-color-4 {
-  --chart-color: var(--chart-green);
-}
-.programming-color-5 {
-  --chart-color: var(--chart-red);
-}
-.programming-color-6 {
-  --chart-color: var(--muted);
-}
-.programming-donut-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  pointer-events: none;
-}
-.programming-donut-label strong {
-  font-size: var(--text-section);
-  line-height: 1.25;
-  font-weight: var(--weight-semibold);
-}
-.programming-donut-label span {
-  color: var(--muted);
-  font-size: var(--text-meta);
-}
-.programming-legend li {
-  display: grid;
-  grid-template-columns: 7px minmax(0, 1fr) auto;
-  gap: var(--space-2);
-  align-items: center;
-  margin-top: var(--space-2);
-  color: var(--ink-soft);
-  font-size: var(--text-meta);
-  line-height: 1.5;
-}
-.programming-legend li > span:nth-child(2) {
-  overflow-wrap: anywhere;
-}
-.programming-topic-other {
-  margin-top: var(--space-1);
-}
-.programming-topic-other > summary {
-  display: grid;
-  grid-template-columns: 7px minmax(0, 1fr) auto;
-  gap: var(--space-2);
-  align-items: center;
-  list-style: none;
-}
-.programming-topic-other > summary::-webkit-details-marker {
-  display: none;
-}
-.programming-other-toggle {
-  display: inline-block;
-  color: var(--muted);
-}
-.programming-topic-other[open] .programming-other-toggle {
-  transform: rotate(45deg);
-}
-.programming-topic-other > ul {
-  padding-left: var(--space-4);
-}
-.programming-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--chart-color);
-}
-.programming-note {
-  margin: var(--space-4) 0 0;
-  color: var(--muted);
-  font-size: var(--text-meta);
-}
-
 /* Profile dialog retains native keyboard and modal behavior. */
 .wechat-dialog {
   width: min(420px, calc(100% - 2rem));
@@ -1267,22 +995,6 @@ button, a {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
   }
-  .programming-handle {
-    font-size: var(--text-meta);
-  }
-  .programming-accounts thead th {
-    font-size: var(--text-tag);
-  }
-  .programming-accounts th:not(:first-child), .programming-accounts td {
-    padding-inline: 0.125rem;
-    white-space: nowrap;
-  }
-  .programming-accounts td {
-    font-size: var(--text-body);
-  }
-  .programming-charts {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 480px) {
   .page-stats__metrics {
@@ -1321,7 +1033,7 @@ button, a {
     background: #fff;
     font-size: 10pt;
   }
-  .site-header, .profile-column, .page-stats, .home-extras, .site-footer, .section-action {
+  .site-header, .profile-column, .page-stats, .site-footer, .section-action {
     display: none;
   }
   .site-shell {

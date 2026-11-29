@@ -4,7 +4,6 @@ require "tmpdir"
 require_relative "check_content"
 
 ContentChecks.check
-abort 'Programming snapshot validation failed' unless system('python3', File.join(ContentChecks::ROOT, 'scripts/update_programming.py'), '--check-only')
 abort 'Combined citation validation failed' unless system('python3', File.join(ContentChecks::ROOT, 'scripts/update_citation_union.py'), '--check-only')
 root = ContentChecks::ROOT
 Dir.chdir(root) do

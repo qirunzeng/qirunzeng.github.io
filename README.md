@@ -200,73 +200,6 @@ still requires complete coverage before replacing the snapshot. Title edits
 retain existing records by stable publication ID; page titles come from the
 publication list.
 
-## Programming statistics
-
-The expanded Programming overview shows Codeforces (`rewinery`), AtCoder and
-LeetCode CN (`qirunzeng`), and Luogu (`727702`) as one row per platform in a
-compact table. Every row shows the same columns: rating, peak rating, and solved
-problems, alongside the platform's profile link. Rated contest counts remain in
-the source snapshots for validation but are not displayed.
-A single verification date below the table uses the oldest
-account snapshot; individual dates and handles remain in each link's tooltip
-and accessible name. LeetCode peak rating and contest count are verified against
-its complete attended contest history. Each platform keeps its own rating scale.
-Platform links and marks appear in the homepage Programming table, rather than
-the profile sidebar. Marks are served locally: Codeforces, LeetCode and Luogu SVG
-paths come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons);
-AtCoder uses its [official favicon](https://img.atcoder.jp/assets/favicon.png).
-All four use the same size and muted icon color in both themes.
-The table keeps numbers on one line on phones; at enlarged text sizes its
-container can scroll independently without overflowing the whole page.
-`_data/programming.json` stores the four snapshots and
-combined chart data; `_data/codeforces.json` remains the Codeforces source.
-
-The `Update Programming Stats` workflow runs every Monday at 10:47 Hong Kong
-time or on manual dispatch. It refreshes Codeforces first, then verifies and
-combines all four sources. A failed source retains its previous values and
-original timestamp with an Actions warning; it is never replaced with zero or
-marked freshly checked. Missing initial snapshots or failure of every source
-fails the refresh. Valid output is written atomically and committed using the
-shared snapshot concurrency/rebase helper, followed by a Pages rebuild.
-Manual runs can select one provider, or use `--only leetcode` locally, without
-re-fetching the other accounts.
-
-Codeforces uses its official APIs. AtCoder ratings come from its official
-profile and complete rated history; solved problems and languages come from
-[AtCoder Problems](https://github.com/kenkoooo/AtCoderProblems/blob/master/doc/api.md).
-The fetcher respects its request spacing and paginates with overlapping
-boundaries, deduplicating accepted problem/language pairs. Luogu uses public
-profile/practice metadata and the algorithm tags of every solved problem,
-with requests spaced by more than one second. Contest ratings are read from
-its rating history, not its separate community score. Region, year, and source
-tags are excluded from the topic graph.
-
-LeetCode uses the CN account exclusively; the same slug on leetcode.com is
-not substituted. The initial snapshot was verified on the public CN profile,
-including the expanded language list. The automatic fetcher uses that site's
-public GraphQL endpoints: profile/progress queries use `/graphql/`, while
-contest/language queries use `/graphql/noj-go/`. If a request fails, the verified snapshot
-and its date remain unchanged. No login cookies or API keys are stored.
-
-Combined solves are unique within each platform, not deduplicated across
-platforms, so imported copies count as separate platform solves. Language
-counts are unique problem/language-family pairs: repeated accepted submissions
-in the same language family count once, and one problem can appear in multiple
-languages. This avoids mixing submission counts with LeetCode's solved counts.
-Common topic names are normalized; a solved problem counts once per normalized
-topic and can have several topics. Sources without public category data appear
-as Unclassified (AtCoder/LeetCode topics) or Not public (Luogu languages), rather
-than vanishing from the charts. Known categories alone count toward the number
-shown in each chart's center. Detailed provider and chart invariants are checked
-by the offline build and unit tests. Visitors make no API calls.
-
-```sh
-python3 scripts/update_codeforces.py
-python3 scripts/update_programming.py
-python3 scripts/update_programming.py --check-only
-python3 -m unittest discover -s tests -p 'test_*.py' -v
-```
-
 ## Design and performance
 
 The site follows Apple HIG principles of hierarchy, alignment, consistent
@@ -274,15 +207,14 @@ spacing, and progressive disclosure. Theme tokens reference Chengheng's
 `AppTheme.qml`: white surfaces and #236782 accents in light mode, charcoal
 #1e1e1e surfaces and #86b9cf accents in dark mode, with shared neutral borders,
 6px control radii and 8px portrait/brand radii. Navigation uses a muted selected
-background, profile links use compact hover rows, and charts use the same
-adaptive palette. It uses system fonts, native HTML disclosures,
-static SVG charts, and no external fonts, frameworks, or runtime dependencies.
+background and profile links use compact hover rows. It uses system fonts, native HTML disclosures,
+local SVG icons, and no external fonts, frameworks, or runtime dependencies.
 Light and dark themes share semantic color tokens, visible keyboard focus,
 and reduced-motion support. The header is a solid surface, without glass,
 card shadows, or entrance animations.
 
 The homepage order is introduction, Selected Publications, Recent News,
-Service, and Programming. The two introduction paragraphs are authored together
+and Service. The two introduction paragraphs are authored together
 in `index.md`, followed by the sections rendered by the homepage layout.
 The three selected paper IDs and their order live in `index.md`.
 No one-line paper summaries or repeated Publications/Email buttons are shown.
@@ -292,10 +224,8 @@ News entries use required `text` for the full archive and optional `home_text`
 for the latest three homepage updates. Both views read `_data/news.yml`.
 A missing or empty `home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
 are validated by the content check. The archive always retains complete news.
-Service displays one Reviewer label and a year/venue list. Programming is
-expanded by default, showing the handle, metrics, and update date;
-its combined four-account charts remain a collapsed nested native disclosure. All data remains in the built
-HTML and works without JavaScript.
+Service displays one Reviewer label and a year/venue list. Page content and
+native disclosures work without JavaScript.
 
 All pages share a 1120px maximum shell, a 200px desktop profile column,
 and a 40px column gap. Below 900px they use one column, with profile links
@@ -315,7 +245,7 @@ secondary information 13px, and tags 12px. Section gaps are 32px/24px;
 heading-to-content spacing is 12px. Dividers appear only below the header,
 between adjacent publications or courses, and above the footer; adjacent
 entries have 12px padding on each side of their divider. Section headings,
-news, service, and programming use alignment and whitespace instead.
+news and service use alignment and whitespace instead.
 
 Paper, Code, and course-material tags share transparent backgrounds, muted
 borders, and a 24px minimum height on every screen. Publications initially show
@@ -339,9 +269,5 @@ the single `email` field in `_data/profile.yml`. The visitor's configured mail
 handler opens with the recipient prefilled. The WeChat dialog retains native modal and keyboard
 behavior, with an ordinary image link as its no-JavaScript fallback.
 
-Combined programming topics and languages use static SVG rings with text legends.
-Topic segments represent shares of normalized tag occurrences across platform
-solves, including an Unclassified category, not mutually exclusive problem counts. The Other segment
-sums tags beyond the top six. Social metadata uses the existing portrait;
-the sitemap contains content pages only. Maintenance scripts and tests are
-excluded from the published output.
+Social metadata uses the existing portrait; the sitemap contains content pages
+only. Maintenance scripts and tests are excluded from the published output.
