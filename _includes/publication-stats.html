@@ -65,4 +65,7 @@
       {% endif %}
     {% endif %}
   </div>
+  {% if site.data.features.scholar_enabled == true and site.data.combined_citations %}
+    {% include citation-coverage.html %}
+  {% endif %}
 </section>

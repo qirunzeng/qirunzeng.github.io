@@ -50,7 +50,8 @@ class Page(HTMLParser):
             self.schema_text = None
 
 
-def check_site(root, scholar):
+def check_site(root, scholar, source=None):
+    source = source or Path(__file__).resolve().parents[1]
     texts = {path: path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
     pages = {path: Page(text) for path, text in texts.items()}
     errors = []
@@ -88,25 +89,41 @@ def check_site(root, scholar):
                     errors.append(f"{name}: disabled Scholar information leaked: {marker}")
     publications = texts[root / "publications/index.html"]
     if scholar:
-        combined = json.loads((Path(__file__).resolve().parents[1] / '_data/combined_citations.json').read_text())
+        combined = json.loads((source / '_data/combined_citations.json').read_text())
+        configured = json.loads((source / '_data/citation_sources.json').read_text())['papers']
         index = texts[root / 'citations/index.html']
         if 'class="citation-entry"' in index:
             errors.append('Citation overview must not contain citing-paper lists')
-        for paper_id, paper in combined['papers'].items():
+        for configured_paper in configured:
+            paper_id = configured_paper['id']
+            paper = combined['papers'].get(paper_id)
             relative = f'citations/{paper_id}/index.html'
             detail = texts.get(root / relative, '')
-            if detail.count('class="citation-entry"') != paper['count']:
-                errors.append(f'{relative}: incorrect number of citing papers')
             if f'/citations/{paper_id}/' not in index:
                 errors.append(f'Citation overview missing link for {paper_id}')
+            if paper is None:
+                if 'Citation data pending update.' not in detail or 'class="citation-entry"' in detail:
+                    errors.append(f'{relative}: missing or incorrect pending citation state')
+                if f'/citations/{paper_id}/' not in publications:
+                    errors.append(f'Publication missing pending citation link for {paper_id}')
+                continue
+            if detail.count('class="citation-entry"') != paper['count']:
+                errors.append(f'{relative}: incorrect number of citing papers')
             if paper['count'] and f'/citations/{paper_id}/' not in publications:
                 errors.append(f'Publication missing citation-page link for {paper_id}')
             if not paper['count'] and 'No citations recorded in the latest update.' not in detail:
                 errors.append(f'{relative}: missing empty citation state')
+            article = re.search(r'<article class="publication" id="paper-' + re.escape(paper_id) + r'">(.*?)</article>', publications, re.S)
+            if not paper['count'] and article and 'Cited by' in article.group(1):
+                errors.append(f'Publication {paper_id}: zero union count must not fall back to a source count')
         if 'aria-label="Combined citation statistics"' in texts[root / 'index.html']:
             errors.append('Homepage introduction must not contain citation statistics')
         for path in ('publications/index.html', 'citations/index.html'):
             text = texts[root / path]
+            if len(combined['papers']) < len(configured):
+                coverage = f"Citation data covers {len(combined['papers'])} of {len(configured)} papers."
+                if coverage not in text:
+                    errors.append(f'{path}: missing partial citation coverage')
             for label, key in (('Citations', 'total_citations'), ('h-index', 'h_index')):
                 if not re.search(r'<dt>' + label + r'</dt>\s*<dd>' + str(combined[key]) + r'</dd>', text):
                     errors.append(f'{path}: combined {label} missing or incorrect')
@@ -133,5 +150,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--scholar", choices=("true", "false"), required=True)
+    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
-    check_site(args.directory.resolve(), args.scholar == "true")
+    check_site(args.directory.resolve(), args.scholar == "true", args.source.resolve())

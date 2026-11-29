@@ -2,12 +2,14 @@
 layout: default
 ---
 {% assign paper = site.data.combined_citations.papers[page.paper_id] %}
+{% assign configured_paper = site.data.citation_sources.papers | where: 'id', page.paper_id | first %}
 <section class="page-section page-section--first">
   {% include section-heading.html level=1 title="Citation records" %}
   <p class="citation-back"><a href="{{ '/citations/' | relative_url }}">← All papers</a></p>
   <section class="citation-records">
-    <h2>{{ paper.title }}</h2>
+    <h2>{{ configured_paper.title | escape }}</h2>
     {% if site.data.features.scholar_enabled == true %}
+      {% if paper %}
       <p class="citation-note">{{ paper.count }} combined · Google Scholar {{ paper.google_count }} · Semantic Scholar {{ paper.semantic_count }}</p>
       {% include combined-citation-source.html %}
       {% if paper.count > 0 %}
@@ -22,6 +24,9 @@ layout: default
         </ol>
       {% else %}
         <p>No citations recorded in the latest update.</p>
+      {% endif %}
+      {% else %}
+        <p>Citation data pending update.</p>
       {% endif %}
       <nav class="citation-pagination" aria-label="Citation pages by paper">
         {% for configured in site.data.citation_sources.papers %}

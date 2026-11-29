@@ -76,16 +76,29 @@ instead of storing another URL:
   links:
     - label: "EMNLP'2026"
       paper: true
-      type: "conference"
 ```
 
 In News `text`, use Markdown references such as
 `[WEREWOLF][paper:werewolf]` or
-`[**Full paper title**][paper:werewolf]`. The News template resolves these
-references from publication IDs; no URL definitions belong in `_data/news.yml`.
+`[**Full paper title**][paper:werewolf]`. The News template resolves these references from publication IDs.
 Changing the paper's `url` updates its title, paper badges, and News links on
 the next build. Code links keep their own repository URLs, and DOI links are
 generated from the paper's `doi` identifier.
+
+After adding a paper or editing its title, run:
+
+```sh
+bundle exec ruby scripts/sync_publications.rb
+```
+
+The command derives the citation collector's paper list and each citation-page
+entry point from `_data/publications.yml`, in conference/journal/preprint order.
+The author platform IDs remain in `_data/citation_sources.json`; its `papers`
+array and the HTML entry points under `citations/` are generated outputs.
+Commit those outputs with the publication edit. Repeated synchronization leaves
+unchanged files untouched. `--check` reports stale outputs without writing, and
+the regular content check runs it automatically. Review existing links before
+removing a publication or changing its stable ID.
 
 ## Google Scholar metrics
 
@@ -175,9 +188,18 @@ Source rows and counts are retained so the entire union can be reproduced with
 checks and deduplication all finish before one atomic snapshot write. A failure
 retains the previous snapshot and its date, and fails the Actions run. The
 shared Scholar switch hides both sources, metrics and citation records and
-skips union network collection. After adding a publication, add its ID and title
-to the citation sources file and add a matching page under `citations/` using
-the `citation-paper` layout; content checks reject incomplete configurations.
+skips union network collection.
+
+New publications can be published before the next citation refresh. Their
+citation pages and publication links show a pending-update state. A verified
+zero-citation record retains its zero-citation state. When coverage is partial,
+both statistics views show the number of covered papers out of the current
+publication total; totals and h-index describe the verified records and keep
+the actual snapshot date. The offline check allows pending IDs while verifying
+all existing records, source identities and derived metrics. Online collection
+still requires complete coverage before replacing the snapshot. Title edits
+retain existing records by stable publication ID; page titles come from the
+publication list.
 
 ## Programming statistics
 

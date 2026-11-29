@@ -14,8 +14,12 @@ description: "Combined deduplicated citation records for research publications b
       {% assign paper = site.data.combined_citations.papers[configured.id] %}
       <section class="citation-records" id="citations-{{ configured.id }}">
         {% assign citation_url = '/citations/' | append: configured.id | append: '/' %}
-        <h2><a href="{{ citation_url | relative_url }}">{{ paper.title }}</a></h2>
+        <h2><a href="{{ citation_url | relative_url }}">{{ configured.title | escape }}</a></h2>
+        {% if paper %}
         <p class="citation-note">{{ paper.count }} combined · Google Scholar {{ paper.google_count }} · Semantic Scholar {{ paper.semantic_count }}</p>
+        {% else %}
+        <p class="citation-note">Citation data pending update.</p>
+        {% endif %}
       </section>
     {% endfor %}
     </div>

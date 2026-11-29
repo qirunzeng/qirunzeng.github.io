@@ -7,7 +7,7 @@
     {% if include.item.links %}
       <p class="teaching-item__links">
         {% for link in include.item.links %}
-          <a class="tag tag--{{ link.type }}" href="{{ link.url | relative_url }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+          <a class="tag" href="{{ link.url | relative_url }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
         {% endfor %}
       </p>
     {% endif %}

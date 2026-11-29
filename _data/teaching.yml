@@ -21,7 +21,6 @@
   links:
     - label: "Course materials"
       url: "https://github.com/qirunzeng/USTC-ComputerProgrammingA-2024Fall"
-      type: "code"
 
 - course: "Data Structure and Algorithm"
   term: "Spring 2024"
@@ -30,7 +29,6 @@
   links:
     - label: "Course materials"
       url: "https://github.com/qirunzeng/USTC-DSA-2024Spring"
-      type: "code"
 
 - course: "Mathematical Analysis (B1)"
   term: "Fall 2023"
@@ -39,5 +37,4 @@
   links:
     - label: "Exercise handouts"
       url: "/files/MathematicalAnalysis.pdf"
-      type: "document"
 

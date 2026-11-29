@@ -20,7 +20,7 @@ Dir.chdir(root) do
       site.render
       site.cleanup
       site.write
-      unless system("python3", File.join(root, "scripts/check_rendered_site.py"), destination, "--scholar", enabled.to_s)
+      unless system("python3", File.join(root, "scripts/check_rendered_site.py"), destination, "--scholar", enabled.to_s, "--source", root)
         abort "Rendered site checks failed"
       end
       current_ids = Dir.glob(File.join(destination, "**/*.html")).sort.map do |path|

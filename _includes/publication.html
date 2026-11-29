@@ -18,9 +18,9 @@
             {% assign link_url = link.url %}
             {% if link.paper %}{% assign link_url = include.paper.url %}{% endif %}
             {% if link_url %}
-              <a class="tag tag--{{ link.type }}" href="{{ link_url | relative_url }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+              <a class="tag" href="{{ link_url | relative_url }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
             {% else %}
-              <span class="tag tag--{{ link.type }}">{{ link.label }}</span>
+              <span class="tag">{{ link.label }}</span>
             {% endif %}
           {% endfor %}
         </span>
@@ -58,6 +58,9 @@
               {% if combined and combined.count > 0 %}
                 {% assign citation_url = '/citations/' | append: include.paper.id | append: '/' %}
                 <a class="publication__citations" href="{{ citation_url | relative_url }}">Cited by {{ combined.count }}</a>
+              {% elsif combined == nil and site.data.combined_citations %}
+                {% assign citation_url = '/citations/' | append: include.paper.id | append: '/' %}
+                <a class="publication__citations" href="{{ citation_url | relative_url }}">Citations pending update</a>
               {% elsif combined == nil and citation and citation.citations > 0 %}
                 <a class="publication__citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=sITttdEAAAAJ&amp;citation_for_view={{ citation.scholar_id }}" target="_blank" rel="noopener noreferrer">Cited by {{ citation.citations }}</a>
               {% endif %}

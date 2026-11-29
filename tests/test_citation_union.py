@@ -1,4 +1,5 @@
 from pathlib import Path
+import copy
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,49 @@ def record(source, title='A Learning Algorithm', author='Qirun Zeng', year=2026,
 
 
 class UnionTests(unittest.TestCase):
+    def pending_snapshot(self):
+        config = {'google_author_id': 'g', 'semantic_author_id': 's',
+                  'papers': [{'id': 'known', 'title': 'Known paper'},
+                             {'id': 'pending', 'title': 'New paper'}]}
+        snapshot = {'updated_at': '2026-11-29',
+                    'sources': {'google_author_id': 'g', 'semantic_author_id': 's'},
+                    **union.derive({'known': {'title': 'Known paper', 'google_count': 1,
+                                             'semantic_count': 0, 'records': [record('google')]}})}
+        return snapshot, config
+
+    def test_offline_pending_coverage_preserves_verified_metrics(self):
+        snapshot, config = self.pending_snapshot()
+        before = copy.deepcopy(snapshot)
+        union.validate(snapshot, config, allow_pending=True)
+        self.assertEqual(snapshot, before)
+        self.assertEqual(snapshot['total_citations'], 1)
+        self.assertEqual(snapshot['h_index'], 1)
+        with self.assertRaisesRegex(ValueError, 'cover every'):
+            union.validate(snapshot, config)
+
+    def test_pending_validation_still_rejects_corrupted_counts(self):
+        snapshot, config = self.pending_snapshot()
+        snapshot['total_citations'] = 99
+        with self.assertRaisesRegex(ValueError, 'cannot be reproduced'):
+            union.validate(snapshot, config, allow_pending=True)
+
+    def test_pending_validation_rejects_unknown_papers_and_sources(self):
+        snapshot, config = self.pending_snapshot()
+        snapshot['papers']['unknown'] = snapshot['papers'].pop('known')
+        with self.assertRaisesRegex(ValueError, 'unconfigured'):
+            union.validate(snapshot, config, allow_pending=True)
+        snapshot, config = self.pending_snapshot()
+        snapshot['sources']['google_author_id'] = 'someone-else'
+        with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+            union.validate(snapshot, config, allow_pending=True)
+
+    def test_existing_id_can_keep_records_after_title_edit(self):
+        snapshot, config = self.pending_snapshot()
+        config['papers'] = [{'id': 'known', 'title': 'Renamed paper'}]
+        union.validate(snapshot, config, allow_pending=True)
+        with self.assertRaisesRegex(ValueError, 'title mismatch'):
+            union.validate(snapshot, config)
+
     def test_title_and_author_variations(self):
         a = record('google', 'A Learning Algorithm!', 'Q Zeng', 2025)
         b = record('semantic', 'A learning algorithm', 'Qi-Run Zeng')

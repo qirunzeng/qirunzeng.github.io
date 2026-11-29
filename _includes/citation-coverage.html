@@ -1,0 +1,5 @@
+{% assign covered_papers = site.data.combined_citations.papers | size %}
+{% assign total_papers = site.data.citation_sources.papers | size %}
+{% if covered_papers < total_papers %}
+  <p class="citation-note">Citation data covers {{ covered_papers }} of {{ total_papers }} papers. Remaining papers are pending update.</p>
+{% endif %}

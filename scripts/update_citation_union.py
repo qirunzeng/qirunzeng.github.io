@@ -360,16 +360,22 @@ def derive(papers):
     }
 
 
-def validate(snapshot, config):
+def validate(snapshot, config, *, allow_pending=False):
     dt.date.fromisoformat(snapshot['updated_at'])
     if snapshot['sources'] != {k: config[k] for k in ('google_author_id', 'semantic_author_id')}:
         raise ValueError('Snapshot source identity mismatch')
     papers = {}
-    if set(snapshot['papers']) != {p['id'] for p in config['papers']}:
+    configured_ids = {p['id'] for p in config['papers']}
+    saved_ids = set(snapshot['papers'])
+    if not saved_ids <= configured_ids:
+        raise ValueError('Snapshot contains an unconfigured publication')
+    if not allow_pending and saved_ids != configured_ids:
         raise ValueError('Snapshot must cover every configured publication')
     for paper in config['papers']:
+        if paper['id'] not in snapshot['papers']:
+            continue
         saved = snapshot['papers'][paper['id']]
-        if saved['title'] != paper['title']:
+        if not allow_pending and saved['title'] != paper['title']:
             raise ValueError('Snapshot publication title mismatch')
         papers[paper['id']] = {
             **saved, 'records': [r for c in saved['citations'] for r in c['records']],
@@ -386,8 +392,9 @@ def main():
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text())
     if args.check_only:
-        validate(json.loads(args.output.read_text()), config)
-        print('Combined citations verified from complete source records')
+        snapshot = json.loads(args.output.read_text())
+        validate(snapshot, config, allow_pending=True)
+        print(f"Combined citations verified from complete source records ({len(snapshot['papers'])}/{len(config['papers'])} papers covered)")
         return
     if not scholar_enabled(ROOT / '_data/features.json'):
         print('Scholar is disabled; skipping combined citation collection')

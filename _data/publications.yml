@@ -47,10 +47,8 @@ conference:
     links:
       - label: "KDD'2026"
         paper: true
-        type: "conference"
       - label: "Code"
         url: "https://github.com/qirunzeng/OneRound-IM"
-        type: "code"
 
   - id: "werewolf"
     url: "https://aclanthology.org/2026.findings-emnlp.2427"
@@ -71,10 +69,8 @@ conference:
     links:
       - label: "EMNLP'2026"
         paper: true
-        type: "conference"
       - label: "Code"
         url: "https://github.com/EntroShape/Attacking-the-MAS"
-        type: "code"
 
   - id: "best-arm-hybrid-feedback"
     url: "https://arxiv.org/abs/2605.05745"
@@ -98,10 +94,8 @@ conference:
     links:
       - label: "NeurIPS'2026"
         paper: true
-        type: "conference"
       - label: "Code"
         url: "https://github.com/qirunzeng/HyTS-GLB"
-        type: "code"
 
   - id: "adversarial-bandits-fake-data"
     url: "https://arxiv.org/abs/2505.21938"
@@ -124,10 +118,8 @@ conference:
     links:
       - label: "NeurIPS'2026"
         paper: true
-        type: "conference"
       - label: "Code"
         url: "https://github.com/qirunzeng/bandit-fake-data-injection"
-        type: "code"
 
   - id: "fusing-reward-dueling"
     url: "https://dl.acm.org/doi/10.5555/3780338.3782937"
@@ -151,10 +143,8 @@ conference:
     links:
       - label: "ICML'2025"
         paper: true
-        type: "conference"
       - label: "Code"
         url: "https://github.com/qirunzeng/Fusing-Reward-and-Dueling"
-        type: "code"
 
 
 
@@ -184,10 +174,8 @@ preprints:
     links:
       - label: "arXiv"
         paper: true
-        type: "preprint"
       - label: "Code"
         url: "https://github.com/qirunzeng/Attack-on-Bounded-Bandit"
-        type: "code"
 
 
   - id: "conversational-glb-hybrid-feedback"
@@ -208,10 +196,8 @@ preprints:
     links:
       - label: "arXiv"
         paper: true
-        type: "preprint"
       - label: "Code"
         url: "https://github.com/yuruizou/HyConUCB"
-        type: "code"
 
 
   - id: "improved-e-value-thresholds"
@@ -236,8 +222,6 @@ preprints:
     links:
       - label: "arXiv"
         paper: true
-        type: "preprint"
       - label: "Code"
         url: "https://github.com/houzhenliu/e-LC"
-        type: "code"
 
