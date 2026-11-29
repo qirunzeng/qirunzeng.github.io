@@ -38,7 +38,7 @@
         "image": {{ site.data.profile.avatar | absolute_url | jsonify }},
         "jobTitle": {{ site.data.profile.role | jsonify }},
         "affiliation": {
-          "@type": "CollegeOrUniversity",
+          "@type": "Organization",
           "name": {{ site.data.profile.affiliation | jsonify }}
         },
         "email": {{ site.data.profile.email | prepend: 'mailto:' | jsonify }}
