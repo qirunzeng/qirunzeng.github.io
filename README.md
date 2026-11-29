@@ -48,7 +48,6 @@ snapshot conflicts.
 | News, newest first | `_data/news.yml` | `_includes/news.html`, used on the homepage and `/news/` |
 | Papers, authors, venues and resource links | `_data/publications.yml` | `publications.html` and `_includes/publication.html` |
 | Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
-| Reference research topics and their paper IDs | `_data/research.yml` | Content validation only |
 
 Write the two homepage introduction paragraphs together in `index.md`, using
 blank lines to separate paragraphs and ordinary Markdown for links. The homepage
@@ -285,8 +284,7 @@ card shadows, or entrance animations.
 The homepage order is introduction, Selected Publications, Recent News,
 Service, and Programming. The two introduction paragraphs are authored together
 in `index.md`, followed by the sections rendered by the homepage layout.
-`_data/research.yml` retains the research-interest descriptions and paper mappings
-for reference. The three selected paper IDs and their order live in `index.md`.
+The three selected paper IDs and their order live in `index.md`.
 No one-line paper summaries or repeated Publications/Email buttons are shown.
 Teaching remains a separate page.
 

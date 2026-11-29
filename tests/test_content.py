@@ -28,7 +28,6 @@ class NewsContentTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (fixture / "_data/news.yml").write_text(json.dumps([news]), encoding="utf-8")
-            (fixture / "_data/research.yml").write_text('[]', encoding="utf-8")
             return subprocess.run(
                 ["ruby", "-r", str(ROOT / "scripts/check_content.rb"),
                  "-e", "ContentChecks.check(ARGV.fetch(0))", str(fixture)],
