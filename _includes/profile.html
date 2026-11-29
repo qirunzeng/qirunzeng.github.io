@@ -18,15 +18,26 @@
       {% if link.icon == 'semantic-scholar' and site.data.features.scholar_enabled != true %}{% continue %}{% endif %}
       {% if link.icon == 'email' %}
         {% assign link_url = profile.email | prepend: 'mailto:' %}
+        <li class="profile__email" data-email-contact>
+          <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
+            <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
+            <span>{{ link.label }}</span>
+          </button>
+          <a class="profile__email-compose" href="{{ link_url | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
+            <span class="profile__link-icon" aria-hidden="true">↗</span>
+            <span class="profile__email-fallback">{{ link.label }}</span>
+          </a>
+          <p class="profile__email-status" role="status" aria-live="polite" hidden></p>
+        </li>
       {% else %}
         {% assign link_url = link.url | relative_url %}
-      {% endif %}
       <li>
         <a href="{{ link_url | escape }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
           <span class="profile__link-icon" aria-hidden="true">{% include icon.html name=link.icon %}</span>
           <span>{{ link.label }}</span>
         </a>
       </li>
+      {% endif %}
     {% endfor %}
     {% if profile.wechat_qr %}
       <li>

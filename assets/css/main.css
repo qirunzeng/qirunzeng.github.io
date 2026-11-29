@@ -320,7 +320,7 @@ button, a {
   list-style: none;
   gap: 0;
 }
-.profile__links a {
+.profile__links a, .profile__email-copy {
   display: flex;
   min-height: 32px;
   align-items: center;
@@ -335,12 +335,44 @@ button, a {
 .profile__link-icon {
   flex: 0 0 1.25rem;
 }
-.profile__links a:hover {
+.profile__links a:hover, .profile__email-copy:hover {
   background: var(--hover);
   color: var(--accent);
 }
-.profile__links a:focus-visible {
+.profile__links a:focus-visible, .profile__email-copy:focus-visible {
   outline-offset: -2px;
+}
+.profile__email-copy {
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.profile__email-copy[hidden], .profile__email-status[hidden] {
+  display: none;
+}
+.profile__email--ready {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+}
+.profile__email--ready .profile__email-fallback {
+  display: none;
+}
+.profile__email-compose {
+  justify-content: start;
+}
+.profile__email--ready .profile__email-compose {
+  justify-content: center;
+  padding-inline: 0;
+}
+.profile__email-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-1) 6px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  overflow-wrap: anywhere;
+  user-select: text;
 }
 
 /* Shared headings, body text, and section rhythm. */
@@ -917,8 +949,11 @@ button, a {
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-6);
   }
-  .profile__links a {
+  .profile__links a, .profile__email-copy {
     min-height: 44px;
+  }
+  .profile__email--ready {
+    grid-template-columns: minmax(0, 1fr) 44px;
   }
   .site-footer {
     margin-top: var(--space-8);

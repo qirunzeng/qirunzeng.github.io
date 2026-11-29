@@ -264,9 +264,13 @@ The homepage introduction contains no citation metrics. Scholar visibility still
 uses the shared feature switch. Decorative number circles and timeline
 markers are removed.
 
-Email is available in the profile links as a `mailto:` link, using
-the single `email` field in `_data/profile.yml`. The visitor's configured mail
-handler opens with the recipient prefilled. The WeChat dialog retains native modal and keyboard
+Email uses the single `email` field in `_data/profile.yml`. With JavaScript,
+clicking Email copies the address and displays confirmation. An adjacent arrow
+opens the configured mail handler through `mailto:`. Both controls expose the
+full address in their tooltip and accessible name. Copying tries the Clipboard
+API and then selection-based copying; if both fail, the address is shown for
+manual copying. Without JavaScript, the Email link opens the mail handler.
+The WeChat dialog retains native modal and keyboard
 behavior, with an ordinary image link as its no-JavaScript fallback.
 
 Social metadata uses the existing portrait; the sitemap contains content pages

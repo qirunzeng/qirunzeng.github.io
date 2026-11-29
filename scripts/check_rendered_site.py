@@ -20,6 +20,8 @@ class Page(HTMLParser):
         self.meta = {}
         self.h1_count = 0
         self.schemas = []
+        self.email_buttons = []
+        self.email_links = []
         self.schema_text = None
         self.feed(text)
 
@@ -31,6 +33,10 @@ class Page(HTMLParser):
             self.references.extend(attrs.get(key, "").split())
         if tag in ("a", "link") and attrs.get("href"):
             self.targets.append(attrs["href"])
+        if tag == "a" and attrs.get("href", "").startswith("mailto:"):
+            self.email_links.append(attrs)
+        if tag == "button" and "data-copy-email" in attrs:
+            self.email_buttons.append(attrs)
         if tag in ("img", "script") and attrs.get("src"):
             self.targets.append(attrs["src"])
         if tag == "meta":
@@ -83,6 +89,17 @@ def check_site(root, scholar, source=None):
                     errors.append(f"{name}: missing metadata {key}")
             if not page.schemas or page.schemas[0].get("@type") != "Person":
                 errors.append(f"{name}: missing Person JSON-LD")
+            else:
+                email_url = page.schemas[0].get("email", "")
+                email = email_url.removeprefix("mailto:")
+                if not any(link['href'] == email_url and email in link.get('title', '')
+                           for link in page.email_links):
+                    errors.append(f"{name}: email link or address tooltip missing")
+                if not any(button.get('data-copy-email') == email
+                           and email in button.get('title', '')
+                           and email in button.get('aria-label', '')
+                           and 'hidden' in button for button in page.email_buttons):
+                    errors.append(f"{name}: accessible progressive email copy button missing")
         if not scholar:
             for marker in ("scholar.google.com", "Google Scholar", "semanticscholar.org", "Semantic Scholar", "Cited by", "<dt>Citations</dt>", "<dt>h-index</dt>", "<dt>i10-index</dt>", "page-stats__source"):
                 if marker in texts[path]:
