@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-30",
   "semantic_method": "public-website",
   "sources": {
     "google_author_id": "sITttdEAAAAJ",
@@ -378,7 +378,7 @@
           "records": [
             {
               "source": "google",
-              "title": "Conversational Generalized Linear Bandits with Hybrid Feedback",
+              "title": "Conversational generalized linear bandits with hybrid feedback",
               "authors": [
                 "Y Zou",
                 "Q Zeng",
