@@ -275,8 +275,12 @@ control, without a trailing arrow. Its tooltip and accessible name expose the
 full address. Copying tries the Clipboard
 API and then selection-based copying; if both fail, the address is shown for
 manual copying. Without JavaScript, the Email link opens the mail handler.
-The homepage WeChat button aligns right on the name row and shares the sidebar
-QR dialog, using the `wechat_qr` image path in `_data/profile.yml`.
+The homepage directly displays the WeChat QR code at the introduction's top
+right (128px desktop / 112px phone), with text flowing around it. CSS crops the
+central code from the existing 1002 × 1266 contact image, preserving a white
+quiet zone in both themes. It shares the sidebar QR dialog and the `wechat_qr`
+image path in `_data/profile.yml`. If that image's composition changes, update
+the crop percentages in `.home-wechat__code img`.
 Platform icons use brand colors, including WeChat green, Scholar blues, arXiv
 red and ORCID green. Email uses the Chengheng theme accent; GitHub uses its monochrome mark.
 Semantic Scholar and arXiv use lighter tints in dark mode, and GitHub uses white.
