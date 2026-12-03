@@ -16,7 +16,7 @@
   --accent-soft: #e9f1f5;
   --hover: #edf0f2;
   --selection: #deeaf0;
-  --icon-email: #ea4335;
+  --icon-email: var(--accent);
   --icon-google-scholar: #4285f4;
   --icon-semantic-scholar: #1857b6;
   --icon-arxiv: #b31b1b;
@@ -39,6 +39,7 @@
   --text-metric: 1.25rem;
   --text-title: 1.0625rem;
   --text-body: 1rem;
+  --text-sidebar: 0.875rem;
   --text-meta: 0.8125rem;
   --text-tag: 0.75rem;
   --weight-regular: 400;
@@ -272,9 +273,10 @@ button, a {
 .profile__portrait {
   display: block;
   overflow: hidden;
-  width: 100%;
+  width: 10rem;
+  max-width: calc(100% - var(--space-4));
   aspect-ratio: 1;
-  margin-bottom: var(--space-2);
+  margin: 0 var(--space-2) var(--space-3);
   border-radius: var(--radius-portrait);
   border: var(--separator);
   background: var(--paper-soft);
@@ -286,29 +288,44 @@ button, a {
   object-fit: cover;
   object-position: 50% 28%;
 }
-.profile__facts {
-  display: grid;
-  margin: 0;
-  padding-block: var(--space-2);
-  padding-inline: 6px;
-  gap: var(--space-1);
-}
-.profile__facts div {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1.25rem 4.25rem minmax(0, 1fr);
+.profile__identity {
+  display: flex;
+  align-items: start;
   gap: var(--space-2);
+  padding-inline: var(--space-2);
+  margin-bottom: var(--space-6);
 }
-.profile__facts dt, .profile__facts dd {
+.profile__identity .profile__fact-icon {
+  margin-top: 1px;
+  flex: none;
+}
+.profile__affiliation, .profile__role {
   margin: 0;
-  font-size: var(--text-meta);
   line-height: 1.5;
 }
-.profile__facts dt {
-  color: var(--muted);
+.profile__affiliation {
+  color: var(--ink);
+  font-size: var(--text-sidebar);
+  font-weight: var(--weight-semibold);
 }
-.profile__facts dd {
-  color: var(--ink-soft);
+.profile__role {
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+.profile__groups {
+  display: grid;
+  gap: var(--space-4);
+}
+.profile__group {
+  min-width: 0;
+}
+.profile__group-title {
+  margin: 0 0 var(--space-1);
+  padding-inline: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-tag);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
 }
 .profile__fact-icon, .profile__link-icon {
   display: grid;
@@ -333,20 +350,21 @@ button, a {
 .profile__links {
   display: grid;
   margin: 0;
-  padding: var(--space-2) 0 0;
+  padding: 0;
   list-style: none;
   gap: 0;
 }
 .profile__links a, .profile__email-copy {
   display: flex;
-  min-height: 32px;
+  min-height: 36px;
   align-items: center;
   gap: var(--space-2);
-  padding-inline: 6px;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-small);
   color: var(--ink-soft);
-  font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-sidebar);
+  line-height: 1.5;
+  font-weight: var(--weight-regular);
   text-decoration: none;
 }
 .profile__link-icon {
@@ -360,32 +378,19 @@ button, a {
   outline-offset: -2px;
 }
 .profile__email-copy {
+  width: 100%;
   border: 0;
   background: transparent;
   text-align: start;
   cursor: pointer;
 }
-.profile__email-copy[hidden], .profile__email-status[hidden] {
-  display: none;
-}
-.profile__email--ready {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 32px;
-}
+.profile__email-copy[hidden], .profile__email-status[hidden],
 .profile__email--ready .profile__email-fallback {
   display: none;
 }
-.profile__email-compose {
-  justify-content: start;
-}
-.profile__email--ready .profile__email-compose {
-  justify-content: center;
-  padding-inline: 0;
-}
 .profile__email-status {
-  grid-column: 1 / -1;
   margin: 0;
-  padding: var(--space-1) 6px;
+  padding: var(--space-1) var(--space-2);
   color: var(--muted);
   font-size: var(--text-meta);
   overflow-wrap: anywhere;
@@ -985,20 +990,15 @@ button, a {
     overflow: visible;
     overscroll-behavior-y: auto;
   }
-  .profile__portrait, .profile__facts {
+  .profile__portrait, .profile__identity {
     display: none;
   }
   .profile__links {
-    display: flex;
-    padding: 0;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-3);
   }
   .profile__links a, .profile__email-copy {
     min-height: 44px;
-  }
-  .profile__email--ready {
-    grid-template-columns: minmax(0, 1fr) 44px;
   }
   .site-footer {
     margin-top: var(--space-8);
@@ -1061,11 +1061,6 @@ button, a {
   }
   .publication__doi {
     grid-column: 1 / -1;
-  }
-  .profile__links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-    gap: var(--space-1) var(--space-3);
   }
   .news-item {
     grid-template-columns: minmax(0, 1fr);

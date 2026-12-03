@@ -4,50 +4,64 @@
     <img src="{{ profile.avatar | relative_url }}" alt="" width="320" height="320" decoding="async">
   </a>
 
-  <dl class="profile__facts">
+  <div class="profile__identity">
+    <span class="profile__fact-icon" aria-hidden="true">{% include icon.html name="institution" %}</span>
     <div>
-      <span class="profile__fact-icon" aria-hidden="true">{% include icon.html name="institution" %}</span>
-      <dt>Affiliation</dt>
-      <dd>{{ profile.affiliation }}</dd>
+      <p class="profile__affiliation">{{ profile.affiliation }}</p>
+      <p class="profile__role">{{ profile.role }}</p>
     </div>
-  </dl>
+  </div>
 
-  <ul class="profile__links">
-    {% for link in profile.links %}
-      {% if link.icon == 'google-scholar' and site.data.features.scholar_enabled != true %}{% continue %}{% endif %}
-      {% if link.icon == 'semantic-scholar' and site.data.features.scholar_enabled != true %}{% continue %}{% endif %}
-      {% if link.icon == 'email' %}
-        {% assign link_url = profile.email | prepend: 'mailto:' %}
-        <li class="profile__email" data-email-contact>
-          <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
-            <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
-            <span>{{ link.label }}</span>
-          </button>
-          <a class="profile__email-compose" href="{{ link_url | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
-            <span class="profile__link-icon" aria-hidden="true">↗</span>
-            <span class="profile__email-fallback">{{ link.label }}</span>
-          </a>
-          <p class="profile__email-status" role="status" aria-live="polite" hidden></p>
-        </li>
-      {% else %}
-        {% assign link_url = link.url | relative_url %}
-      <li>
-        <a href="{{ link_url | escape }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
-          <span class="profile__link-icon" aria-hidden="true">{% include icon.html name=link.icon %}</span>
-          <span>{{ link.label }}</span>
-        </a>
-      </li>
-      {% endif %}
-    {% endfor %}
-    {% if profile.wechat_qr %}
-      <li>
-        <a href="{{ profile.wechat_qr | relative_url }}" target="_blank" rel="noopener noreferrer" data-wechat-open>
-          <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="wechat" %}</span>
-          <span>WeChat</span>
-        </a>
-      </li>
+  <div class="profile__groups">
+    {% assign profile_groups = 'Contact,Research & Project' | split: ',' %}
+    {% for group in profile_groups %}
+    {% assign is_contact_group = forloop.first %}
+    {% if is_contact_group %}
+      {% assign group_links = profile.links | where: 'icon', 'email' %}
+    {% else %}
+      {% assign group_links = profile.links | where_exp: 'link', "link.icon != 'email'" %}
     {% endif %}
-  </ul>
+    <section class="profile__group" aria-labelledby="profile-group-{{ forloop.index }}">
+      <h2 class="profile__group-title" id="profile-group-{{ forloop.index }}">{{ group | escape }}</h2>
+      <ul class="profile__links">
+        {% for link in group_links %}
+          {% if link.icon == 'google-scholar' and site.data.features.scholar_enabled != true %}{% continue %}{% endif %}
+          {% if link.icon == 'semantic-scholar' and site.data.features.scholar_enabled != true %}{% continue %}{% endif %}
+          {% if link.icon == 'email' %}
+            {% assign link_url = profile.email | prepend: 'mailto:' %}
+            <li class="profile__email" data-email-contact>
+              <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
+                <span>{{ link.label }}</span>
+              </button>
+              <a class="profile__email-fallback" href="{{ link_url | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
+                <span>{{ link.label }}</span>
+              </a>
+              <p class="profile__email-status" role="status" aria-live="polite" hidden></p>
+            </li>
+          {% else %}
+            {% assign link_url = link.url | relative_url %}
+            <li>
+              <a href="{{ link_url | escape }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name=link.icon %}</span>
+                <span>{{ link.label }}</span>
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% if is_contact_group and profile.wechat_qr %}
+          <li>
+            <a href="{{ profile.wechat_qr | relative_url }}" target="_blank" rel="noopener noreferrer" data-wechat-open>
+              <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="wechat" %}</span>
+              <span>WeChat</span>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
 </div>
 
 {% if profile.wechat_qr %}

@@ -159,7 +159,7 @@ own `/citations/<paper-id>/` page containing deduplicated citing works and their
 sources, with previous/next paper navigation. Per-paper Cited by links open that
 paper's page using the same combined count. Google-only snapshots
 remain available for source checks. The Semantic Scholar sidebar mark uses the
-locally embedded Simple Icons path, alongside 32px desktop link rows. Mobile
+locally embedded Simple Icons path, alongside 36px desktop link rows. Mobile
 links retain 44px click targets.
 
 `Update Combined Citations` runs every Monday at 10:13 Hong Kong time and can
@@ -207,7 +207,12 @@ spacing, and progressive disclosure. Theme tokens reference Chengheng's
 `AppTheme.qml`: white surfaces and #236782 accents in light mode, charcoal
 #1e1e1e surfaces and #86b9cf accents in dark mode, with shared neutral borders,
 6px control radii and 8px portrait/brand radii. Navigation uses a muted selected
-background and profile links use compact hover rows. It uses system fonts, native HTML disclosures,
+background and profile links use compact hover rows. The profile uses a 160px
+portrait, a two-line affiliation/role block, and Contact / Research & Project
+groups. Icons share a 20px alignment column and 16px artwork; rows are 36px
+on desktop and at least 44px on touch screens. Below 900px the groups
+stack after the main content, each with two columns of links; long labels wrap
+naturally. It uses system fonts, native HTML disclosures,
 local SVG icons, and no external fonts, frameworks, or runtime dependencies.
 Light and dark themes share semantic color tokens, visible keyboard focus,
 and reduced-motion support. The header is a solid surface, without glass,
@@ -265,15 +270,15 @@ uses the shared feature switch. Decorative number circles and timeline
 markers are removed.
 
 Email uses the single `email` field in `_data/profile.yml`. With JavaScript,
-clicking Email copies the address and displays confirmation. An adjacent arrow
-opens the configured mail handler through `mailto:`. Both controls expose the
-full address in their tooltip and accessible name. Copying tries the Clipboard
+clicking Email copies the address and displays confirmation through one full-row
+control, without a trailing arrow. Its tooltip and accessible name expose the
+full address. Copying tries the Clipboard
 API and then selection-based copying; if both fail, the address is shown for
 manual copying. Without JavaScript, the Email link opens the mail handler.
 The homepage WeChat button aligns right on the name row and shares the sidebar
 QR dialog, using the `wechat_qr` image path in `_data/profile.yml`.
 Platform icons use brand colors, including WeChat green, Scholar blues, arXiv
-red and ORCID green. Email uses Gmail red; GitHub uses its monochrome mark.
+red and ORCID green. Email uses the Chengheng theme accent; GitHub uses its monochrome mark.
 Semantic Scholar and arXiv use lighter tints in dark mode, and GitHub uses white.
 The color references are maintained in [Simple Icons metadata](https://github.com/simple-icons/simple-icons/blob/develop/data/simple-icons.json).
 The WeChat dialog retains native modal and keyboard
