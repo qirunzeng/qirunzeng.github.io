@@ -272,6 +272,10 @@ API and then selection-based copying; if both fail, the address is shown for
 manual copying. Without JavaScript, the Email link opens the mail handler.
 The homepage WeChat button aligns right on the name row and shares the sidebar
 QR dialog, using the `wechat_qr` image path in `_data/profile.yml`.
+Platform icons use brand colors, including WeChat green, Scholar blues, arXiv
+red and ORCID green. Email uses Gmail red; GitHub uses its monochrome mark.
+Semantic Scholar and arXiv use lighter tints in dark mode, and GitHub uses white.
+The color references are maintained in [Simple Icons metadata](https://github.com/simple-icons/simple-icons/blob/develop/data/simple-icons.json).
 The WeChat dialog retains native modal and keyboard
 behavior, with an ordinary image link as its no-JavaScript fallback.
 

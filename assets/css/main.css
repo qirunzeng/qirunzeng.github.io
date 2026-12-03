@@ -16,6 +16,13 @@
   --accent-soft: #e9f1f5;
   --hover: #edf0f2;
   --selection: #deeaf0;
+  --icon-email: #ea4335;
+  --icon-google-scholar: #4285f4;
+  --icon-semantic-scholar: #1857b6;
+  --icon-arxiv: #b31b1b;
+  --icon-orcid: #a6ce39;
+  --icon-github: #181717;
+  --icon-wechat: #07c160;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --content-width: 1120px;
   --sidebar-width: 12.5rem;
@@ -63,6 +70,9 @@
   --accent-soft: #263d48;
   --hover: #303030;
   --selection: #38393b;
+  --icon-semantic-scholar: #80a7f1;
+  --icon-arxiv: #e87979;
+  --icon-github: #f0f6fc;
 }
 
 /* Base elements and keyboard access. */
@@ -305,8 +315,15 @@ button, a {
   width: 1.25rem;
   height: 1.25rem;
   place-items: center;
-  color: var(--muted);
+  color: var(--accent);
 }
+.brand-icon--email { color: var(--icon-email); }
+.brand-icon--google-scholar { color: var(--icon-google-scholar); }
+.brand-icon--semantic-scholar { color: var(--icon-semantic-scholar); }
+.brand-icon--arxiv { color: var(--icon-arxiv); }
+.brand-icon--orcid { color: var(--icon-orcid); }
+.brand-icon--github { color: var(--icon-github); }
+.brand-icon--wechat { color: var(--icon-wechat); }
 .profile__fact-icon svg, .profile__link-icon svg {
   width: var(--space-4);
   height: var(--space-4);
