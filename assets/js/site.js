@@ -123,17 +123,18 @@
 }());
 
 (function () {
-  var link = document.querySelector('[data-wechat-open]');
+  var links = document.querySelectorAll('[data-wechat-open]');
   var dialog = document.querySelector('#wechat-dialog');
-  if (!link || !dialog || typeof dialog.showModal !== 'function') return;
+  if (!links.length || !dialog || typeof dialog.showModal !== 'function') return;
 
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.setAttribute('aria-controls', dialog.id);
-
-  link.addEventListener('click', function (event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.showModal();
+  links.forEach(function (link) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
   });
 
   dialog.addEventListener('click', function (event) {

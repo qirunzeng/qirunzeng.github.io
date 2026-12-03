@@ -416,6 +416,34 @@ button, a {
 .home-intro__bio {
   margin-top: var(--space-3);
 }
+.home-intro__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.home-contact {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  margin-inline-start: auto;
+}
+.home-contact:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.home-contact:active {
+  background: var(--selection);
+}
 .home-intro__bio p {
   text-wrap: pretty;
 }

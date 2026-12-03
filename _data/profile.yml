@@ -4,7 +4,7 @@ role: "Incoming intern"
 affiliation: "ByteDance"
 email: "qirunzeng@gmail.com"
 avatar: "/assets/images/avatar.jpg"
-wechat_qr: "/assets/images/wechat-qr.jpg"
+wechat_qr: "/assets/images/wechat.jpg"
 
 links:
   - label: "Email"

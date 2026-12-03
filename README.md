@@ -270,6 +270,8 @@ opens the configured mail handler through `mailto:`. Both controls expose the
 full address in their tooltip and accessible name. Copying tries the Clipboard
 API and then selection-based copying; if both fail, the address is shown for
 manual copying. Without JavaScript, the Email link opens the mail handler.
+The homepage WeChat button aligns right on the name row and shares the sidebar
+QR dialog, using the `wechat_qr` image path in `_data/profile.yml`.
 The WeChat dialog retains native modal and keyboard
 behavior, with an ordinary image link as its no-JavaScript fallback.
 

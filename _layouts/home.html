@@ -3,7 +3,15 @@ layout: default
 ---
 
 <section class="home-intro" aria-labelledby="profile-heading">
-  <h1 id="profile-heading">{{ site.data.profile.name }}</h1>
+  <div class="home-intro__heading">
+    <h1 id="profile-heading">{{ site.data.profile.name }}</h1>
+  {% if site.data.profile.wechat_qr %}
+      <a class="home-contact" href="{{ site.data.profile.wechat_qr | relative_url }}" target="_blank" rel="noopener noreferrer" data-wechat-open title="Connect on WeChat" aria-label="Show WeChat QR code">
+        <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="wechat" %}</span>
+        <span>WeChat</span>
+      </a>
+  {% endif %}
+  </div>
   <p class="home-intro__role">{{ site.data.profile.role }} at {{ site.data.profile.affiliation }}</p>
   <div class="home-intro__bio prose">
     {{ content }}
