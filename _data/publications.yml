@@ -73,7 +73,7 @@ conference:
         url: "https://github.com/EntroShape/Attacking-the-MAS"
 
   - id: "best-arm-hybrid-feedback"
-    url: "https://arxiv.org/abs/2605.05745"
+    url: "https://neurips.cc/virtual/2026/poster/151037"
     pin_to_top: true
     title: "Best Arm Identification in Generalized Linear Bandits via Hybrid Feedback"
     publication_date: "7 May 2026"
@@ -98,7 +98,7 @@ conference:
         url: "https://github.com/qirunzeng/HyTS-GLB"
 
   - id: "adversarial-bandits-fake-data"
-    url: "https://arxiv.org/abs/2505.21938"
+    url: "https://neurips.cc/virtual/2026/poster/149250"
     pin_to_top: true
     title: "Practical Adversarial Attacks on Stochastic Bandits via Fake Data Injection"
     publication_date: "28 May 2025"
