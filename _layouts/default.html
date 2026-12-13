@@ -22,11 +22,15 @@
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.data.assets.css }}">
     <script>
       (function () {
-        try {
-          var saved = localStorage.getItem('qz-theme');
-          var theme = (saved === 'dark' || saved === 'light' ? saved : null) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
-        } catch (error) {}
+        var saved;
+        try { saved = localStorage.getItem('qz-theme'); } catch (error) {}
+        var root = document.documentElement;
+        if (saved === 'dark' || saved === 'light') {
+          root.dataset.theme = saved;
+        } else {
+          root.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          root.dataset.followSystem = 'true';
+        }
       }());
     </script>
     <script type="application/ld+json">
@@ -50,7 +54,7 @@
 
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+        <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home"{% if page.home %} aria-current="page"{% endif %}>
           <span class="site-brand__mark" aria-hidden="true">QZ</span>
           <span>{{ site.title }}</span>
         </a>
@@ -59,9 +63,9 @@
         {% if page.url contains '/citations/' %}{% assign active_nav = 'Publications' %}{% endif %}
         <nav class="site-nav" aria-label="Primary navigation">
           {% for item in site.navigation %}
-            <a href="{{ item.url | relative_url }}"{% if active_nav == item.title %} aria-current="page"{% endif %}>{{ item.title }}</a>
+            <a href="{{ item.url | relative_url }}"{% if active_nav == item.title %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a>
           {% endfor %}
-          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Change color theme">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
             <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
             <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
           </button>
@@ -70,13 +74,13 @@
     </header>
 
     <div class="site-shell">
-      <aside class="profile-column" aria-label="Profile">
-        {% include profile.html %}
-      </aside>
-
       <main class="site-main" id="main-content" tabindex="-1">
         {{ content }}
       </main>
+
+      <aside class="profile-column" aria-label="Profile">
+        {% include profile.html %}
+      </aside>
     </div>
 
     <footer class="site-footer">

@@ -33,7 +33,6 @@
     } catch (error) {
       status.textContent = 'Select and copy this address: ' + email;
     } finally {
-      status.hidden = false;
       button.disabled = false;
       button.focus({ preventScroll: true });
     }
@@ -48,28 +47,40 @@
 
   if (!button) return;
 
-  function updateButton(theme) {
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  function systemTheme() {
+    return system.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
     var next = theme === 'dark' ? 'light' : 'dark';
-    button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    button.title = 'Switch to ' + next + ' theme';
+    button.setAttribute('aria-label', button.title);
     var themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) {
       themeColor.setAttribute('content', getComputedStyle(root).getPropertyValue('--canvas').trim());
     }
   }
 
-  updateButton(root.dataset.theme || 'light');
+  applyTheme(root.dataset.theme || systemTheme());
+  if (system.addEventListener) {
+    system.addEventListener('change', function () {
+      if (root.dataset.followSystem) applyTheme(systemTheme());
+    });
+  }
 
   button.addEventListener('click', function () {
-    var current = root.dataset.theme || 'light';
-    var next = current === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (next === systemTheme()) root.dataset.followSystem = 'true';
+    else delete root.dataset.followSystem;
+    applyTheme(next);
     try {
-      localStorage.setItem('qz-theme', next);
+      if (root.dataset.followSystem) localStorage.removeItem('qz-theme');
+      else localStorage.setItem('qz-theme', next);
     } catch (error) {}
-
-    updateButton(next);
   });
+  button.hidden = false;
 }());
 
 (function () {
@@ -120,29 +131,4 @@
   }
   if (document.fonts) document.fonts.ready.then(scheduleAlignment);
   scheduleAlignment();
-}());
-
-(function () {
-  var links = document.querySelectorAll('[data-wechat-open]');
-  var dialog = document.querySelector('#wechat-dialog');
-  if (!links.length || !dialog || typeof dialog.showModal !== 'function') return;
-
-  links.forEach(function (link) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-controls', dialog.id);
-    link.addEventListener('click', function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      dialog.showModal();
-    });
-  });
-
-  dialog.addEventListener('click', function (event) {
-    if (event.target !== dialog) return;
-    var bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right
-        || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-      dialog.close();
-    }
-  });
 }());

@@ -49,7 +49,7 @@ snapshot conflicts.
 | Papers, authors, venues and resource links | `_data/publications.yml` | `publications.html` and `_includes/publication.html` |
 | Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
 
-Write the two homepage introduction paragraphs together in `index.md`, using
+Write the homepage introduction paragraphs together in `index.md`, using
 blank lines to separate paragraphs and ordinary Markdown for links. The homepage
 renders that body once, without combining research/advisor fields.
 The `selected_publications` list above it contains publication IDs from
@@ -210,16 +210,21 @@ spacing, and progressive disclosure. Theme tokens reference Chengheng's
 background and profile links use compact hover rows. The profile uses a 160px
 portrait, a two-line affiliation/role block, and Contact / Research & Project
 groups. Icons share a 20px alignment column and 16px artwork; rows are 36px
-on desktop and at least 44px on touch screens. Below 900px the groups
-stack after the main content, each with two columns of links; long labels wrap
-naturally. It uses system fonts, native HTML disclosures,
+on desktop and at least 44px on touch screens. At 56.25em and below the groups
+follow the main content in reading order. Links wrap into columns as space allows.
+The homepage moves the portrait beside the name and role, using the same
+`_includes/portrait.html` and image as the desktop sidebar. Other narrow pages
+show a small portrait with the affiliation above the contact links.
+The site uses system fonts, native HTML disclosures,
 local SVG icons, and no external fonts, frameworks, or runtime dependencies.
 Light and dark themes share semantic color tokens, visible keyboard focus,
-and reduced-motion support. The header is a solid surface, without glass,
+increased contrast and reduced-motion support. The theme follows the system
+until someone overrides it. Switching back to the current system appearance
+clears the override. The header is a solid surface, without glass,
 card shadows, or entrance animations.
 
 The homepage order is introduction, Selected Publications, Recent News,
-and Service. The two introduction paragraphs are authored together
+and Service. The introduction paragraphs are authored together
 in `index.md`, followed by the sections rendered by the homepage layout.
 The three selected paper IDs and their order live in `index.md`.
 No one-line paper summaries or repeated Publications/Email buttons are shown.
@@ -233,11 +238,12 @@ Service displays one Reviewer label and a year/venue list. Page content and
 native disclosures work without JavaScript.
 
 All pages share a 1120px maximum shell, a 200px desktop profile column,
-and a 40px column gap. Below 900px they use one column, with profile links
+and a 40px column gap. At 56.25em and below they use one column, with profile links
 following the main content. Horizontal gutters are 24px, or 16px on phones.
-The desktop profile remains fixed and scrolls independently in short windows.
-The mobile header uses one compact row with the QZ home mark, navigation and
-theme control. Navigation keeps 44px touch targets; desktop controls use 32px.
+The desktop profile stays in view while scrolling. In very short windows the
+header and profile scroll with the page. The mobile header includes the QZ
+home mark, navigation and theme control, with wrapping for enlarged text.
+Navigation keeps 44px touch targets and 32px desktop controls.
 Citation overviews use compact paper rows and individual pages share the same
 title, source, list and pagination spacing. The theme control updates browser
 chrome from the active CSS canvas color.
@@ -246,19 +252,21 @@ The footer aligns with the main column and has one top separator.
 CSS tokens define spacing (4/8/12/16/24/32/48px), type, weights (400/500/600),
 radii, and separators. Page titles use 32px on desktop and 28px on phones;
 section headings use 20px/18px, paper and course titles 17px, body text 16px,
-secondary information 13px, and tags 12px. Section gaps are 32px/24px;
-heading-to-content spacing is 12px. Dividers appear only below the header,
+secondary information 13px/14px, and tags 12px to 14px. Section gaps are 32px/24px.
+Heading-to-content spacing is 12px. Dividers appear only below the header,
 between adjacent publications or courses, and above the footer; adjacent
 entries have 12px padding on each side of their divider. Section headings,
 news and service use alignment and whitespace instead.
 
 Paper, Code, and course-material tags share transparent backgrounds, muted
-borders, and a 24px minimum height on every screen. Publications initially show
-the title, full author list, and venue with a consistent 4px gap between lines.
-Each paper places resource tags after the venue's final text line. Tags align
+borders, and a 28px minimum height on desktop or 44px on touch and narrow screens.
+The publications page initially shows the title, full author list, and venue
+with a 4px gap between lines.
+The full list places resource tags after the venue and the homepage places
+them after the paper title. On phones they start a separate row. Elsewhere tags align
 right when they share that line with text, and align left when they wrap onto
 an empty line. The native script measures the final line after layout and on
-resize; without JavaScript the tags follow the venue in normal inline flow.
+resize. With JavaScript disabled, the browser handles wrapping.
 A native Details disclosure reveals dates, DOIs, citations, and
 the full abstract together, with identical spacing on desktop and mobile.
 Publication statistics use equal-width columns across the main content,
@@ -269,24 +277,18 @@ The homepage introduction contains no citation metrics. Scholar visibility still
 uses the shared feature switch. Decorative number circles and timeline
 markers are removed.
 
-Email uses the single `email` field in `_data/profile.yml`. With JavaScript,
-clicking Email copies the address and displays confirmation through one full-row
+Email uses the single `email` field in `_data/profile.yml`. The introduction links
+directly to the mail handler. With JavaScript, clicking Copy email in the profile
+copies the address and displays confirmation through one full-row
 control, without a trailing arrow. Its tooltip and accessible name expose the
 full address. Copying tries the Clipboard
 API and then selection-based copying; if both fail, the address is shown for
 manual copying. Without JavaScript, the Email link opens the mail handler.
-The homepage directly displays the WeChat QR code at the introduction's top
-right (128px desktop / 112px phone), with text flowing around it. CSS crops the
-central code from the existing 1002 × 1266 contact image, preserving a white
-quiet zone in both themes. It shares the sidebar QR dialog and the `wechat_qr`
-image path in `_data/profile.yml`. If that image's composition changes, update
-the crop percentages in `.home-wechat__code img`.
-Platform icons use brand colors, including WeChat green, Scholar blues, arXiv
-red and ORCID green. Email uses the Chengheng theme accent; GitHub uses its monochrome mark.
-Semantic Scholar and arXiv use lighter tints in dark mode, and GitHub uses white.
+
+Platform icons use brand colors, including Scholar blues, arXiv red and ORCID
+green. Email uses the Chengheng theme accent. GitHub uses its monochrome mark.
+Semantic Scholar, arXiv and ORCID use lighter tints in dark mode, and GitHub uses white.
 The color references are maintained in [Simple Icons metadata](https://github.com/simple-icons/simple-icons/blob/develop/data/simple-icons.json).
-The WeChat dialog retains native modal and keyboard
-behavior, with an ordinary image link as its no-JavaScript fallback.
 
 Social metadata uses the existing portrait; the sitemap contains content pages
 only. Maintenance scripts and tests are excluded from the published output.

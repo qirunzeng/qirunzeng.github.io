@@ -22,6 +22,9 @@ class Page(HTMLParser):
         self.schemas = []
         self.email_buttons = []
         self.email_links = []
+        self.images = []
+        self.resource_links = []
+        self.in_main = False
         self.schema_text = None
         self.feed(text)
 
@@ -35,6 +38,12 @@ class Page(HTMLParser):
             self.targets.append(attrs["href"])
         if tag == "a" and attrs.get("href", "").startswith("mailto:"):
             self.email_links.append(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag == "img":
+            self.images.append((attrs, self.in_main))
+        if tag == "a" and {"tag", "publication__citations"}.intersection(attrs.get("class", "").split()):
+            self.resource_links.append(attrs)
         if tag == "button" and "data-copy-email" in attrs:
             self.email_buttons.append(attrs)
         if tag in ("img", "script") and attrs.get("src"):
@@ -51,6 +60,8 @@ class Page(HTMLParser):
             self.schema_text += data
 
     def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
         if tag == "script" and self.schema_text is not None:
             self.schemas.append(json.loads(self.schema_text))
             self.schema_text = None
@@ -82,6 +93,17 @@ def check_site(root, scholar, source=None):
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"{name}: broken anchor {href}")
         if "main-content" in page.ids:
+            if "[paper:" in texts[path]:
+                errors.append(f"{name}: unresolved paper reference")
+            for image, _ in page.images:
+                if "alt" not in image:
+                    errors.append(f"{name}: image missing alt attribute: {image.get('src')}")
+            destinations = {}
+            for link in page.resource_links:
+                label = link.get("aria-label")
+                href = link.get("href")
+                if not href or not label or destinations.setdefault(label, href) != href:
+                    errors.append(f"{name}: missing or ambiguous resource label for {href}")
             if page.h1_count != 1:
                 errors.append(f"{name}: expected exactly one h1")
             for key in ("description", "og:title", "og:description", "og:url", "og:image", "twitter:card"):
@@ -90,6 +112,10 @@ def check_site(root, scholar, source=None):
             if not page.schemas or page.schemas[0].get("@type") != "Person":
                 errors.append(f"{name}: missing Person JSON-LD")
             else:
+                portrait = urlsplit(page.schemas[0].get("image", "")).path
+                if not portrait or not any(urlsplit(img.get("src", "")).path == portrait and img.get("alt")
+                           and (name != "index.html" or in_main) for img, in_main in page.images):
+                    errors.append(f"{name}: missing labelled portrait in profile or homepage intro")
                 email_url = page.schemas[0].get("email", "")
                 email = email_url.removeprefix("mailto:")
                 if not any(link['href'] == email_url and email in link.get('title', '')

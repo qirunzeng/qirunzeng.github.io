@@ -20,7 +20,7 @@ const button = {
   addEventListener(name, callback) { assert.equal(name, 'click'); click = callback; },
   focus() {}
 };
-const status = {hidden: true, textContent: ''};
+const status = {hidden: false, textContent: ''};
 const contact = {
   querySelector(selector) { return selector === '[data-copy-email]' ? button : status; },
   classList: {add(value) { assert.equal(value, 'profile__email--ready'); }}
