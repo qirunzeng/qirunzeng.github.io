@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-14",
   "semantic_method": "public-website",
   "sources": {
     "google_author_id": "sITttdEAAAAJ",
     "semantic_author_id": "2357692303"
   },
-  "total_citations": 16,
+  "total_citations": 17,
   "h_index": 3,
   "papers": {
     "one-rounding-fits-all": {
@@ -168,9 +168,40 @@
     },
     "adversarial-bandits-fake-data": {
       "title": "Practical Adversarial Attacks on Stochastic Bandits via Fake Data Injection",
-      "google_count": 2,
+      "google_count": 3,
       "semantic_count": 3,
       "citations": [
+        {
+          "title": "Adversarial Group Fairness in Contextual Bandits: When Robust is Not Fair",
+          "authors": [
+            "R Telikani",
+            "AH Gandomi",
+            "BQ Vo",
+            "M Ding"
+          ],
+          "year": null,
+          "url": "https://openreview.net/forum?id=QqqBvLrJr6",
+          "sources": [
+            "google"
+          ],
+          "records": [
+            {
+              "source": "google",
+              "title": "Adversarial Group Fairness in Contextual Bandits: When Robust is Not Fair",
+              "authors": [
+                "R Telikani",
+                "AH Gandomi",
+                "BQ Vo",
+                "M Ding"
+              ],
+              "year": null,
+              "url": "https://openreview.net/forum?id=QqqBvLrJr6",
+              "ids": {
+                "google": "YMlrOgl69mwJ"
+              }
+            }
+          ]
+        },
         {
           "title": "Beyond Reward Suppression: Near-Optimal Offline Attacks on Warm-Start Bandits with Bounded Rewards",
           "authors": [
@@ -302,7 +333,7 @@
           ]
         }
       ],
-      "count": 3
+      "count": 4
     },
     "fusing-reward-dueling": {
       "title": "Fusing Reward and Dueling Feedback in Stochastic Bandits",
