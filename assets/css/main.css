@@ -621,9 +621,12 @@ a:hover {
 .tag {
   display: inline-flex;
   min-height: 28px;
+  min-width: min(44px, 100%);
   max-width: 100%;
   padding: 0.125rem var(--space-2);
+  align-self: center;
   align-items: center;
+  justify-content: center;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-small);
   background: transparent;
@@ -901,7 +904,7 @@ a:hover {
 /* Use comfortable touch targets even in a wide tablet window. */
 @media (max-width: 56.25em), (any-pointer: coarse) {
   .site-brand, .site-nav > a, .theme-toggle, .profile__links a,
-  .profile__email-copy, .tag, .publication__disclosure > summary,
+  .profile__email-copy, .publication__disclosure > summary,
   .page-stats__venues summary {
     min-height: 44px;
   }
@@ -912,18 +915,25 @@ a:hover {
     width: 20px;
     height: 20px;
   }
-  .tag {
-    min-width: 44px;
-    padding-inline: var(--space-3);
-    justify-content: center;
-    font-size: var(--text-meta);
-  }
   .publication__disclosure > summary, .page-stats__venues summary {
     padding-block: var(--space-3);
   }
   .section-action a, .citation-back a, .citation-pagination a {
     display: inline-block;
     padding-block: var(--space-3);
+  }
+}
+/* Extend touch targets into reserved space, keeping the visible tag compact. */
+@media (any-pointer: coarse) {
+  a.tag {
+    position: relative;
+    margin-block: 8px;
+  }
+  a.tag::after {
+    content: "";
+    position: absolute;
+    /* Insets start inside the 1px border. */
+    inset: -9px -1px;
   }
 }
 @media (max-width: 56.25em) {

@@ -252,14 +252,15 @@ The footer aligns with the main column and has one top separator.
 CSS tokens define spacing (4/8/12/16/24/32/48px), type, weights (400/500/600),
 radii, and separators. Page titles use 32px on desktop and 28px on phones;
 section headings use 20px/18px, paper and course titles 17px, body text 16px,
-secondary information 13px/14px, and tags 12px to 14px. Section gaps are 32px/24px.
+secondary information 13px/14px, and tags 12px. Section gaps are 32px/24px.
 Heading-to-content spacing is 12px. Dividers appear only below the header,
 between adjacent publications or courses, and above the footer; adjacent
 entries have 12px padding on each side of their divider. Section headings,
 news and service use alignment and whitespace instead.
 
 Paper, Code, and course-material tags share transparent backgrounds, muted
-borders, and a 28px minimum height on desktop or 44px on touch and narrow screens.
+borders, and a 28px minimum height at every viewport width. Touch devices
+reserve 8px above and below each linked tag for a 44px tap target.
 The publications page initially shows the title, full author list, and venue
 with a 4px gap between lines.
 The full list places resource tags after the venue and the homepage places
@@ -277,8 +278,8 @@ The homepage introduction contains no citation metrics. Scholar visibility still
 uses the shared feature switch. Decorative number circles and timeline
 markers are removed.
 
-Email uses the single `email` field in `_data/profile.yml`. The introduction links
-directly to the mail handler. With JavaScript, clicking Copy email in the profile
+Email uses the single `email` field in `_data/profile.yml`.
+With JavaScript, clicking Copy email in the profile
 copies the address and displays confirmation through one full-row
 control, without a trailing arrow. Its tooltip and accessible name expose the
 full address. Copying tries the Clipboard
