@@ -7,14 +7,15 @@ selected_publications:
   - adversarial-bandits-fake-data
   - one-rounding-fits-all
 service:
-  - period: "2027"
-    detail: "AISTATS and WWW."
-  - period: "2026"
-    detail: "ICLR and NeurIPS."
-  - period: "2025"
-    detail: "ICML and NeurIPS."
-  - period: "Journal"
-    detail: "TMC."
+  conference:
+    - year: "2027"
+      venues: "AISTATS and WWW"
+    - year: "2026"
+      venues: "ICLR and NeurIPS"
+    - year: "2025"
+      venues: "ICML and NeurIPS"
+  journal:
+    - "TMC"
 ---
 
 I study how feedback shapes what bandit algorithms learn. I am a Ph.D. candidate advised by [Prof. Jinhang Zuo](https://jhzuo.github.io).

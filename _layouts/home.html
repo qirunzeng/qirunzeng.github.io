@@ -36,12 +36,25 @@ layout: default
 <section class="page-section" aria-labelledby="service-heading">
   {% include section-heading.html title="Service" %}
   <p class="service-role">Reviewer</p>
-  <dl class="service-list">
-    {% for item in page.service %}
-      <div>
-        <dt>{{ item.period }}</dt>
-        <dd>{{ item.detail | markdownify }}</dd>
-      </div>
-    {% endfor %}
-  </dl>
+  <div class="service-groups">
+    <section aria-labelledby="conference-review-heading">
+      <h3 id="conference-review-heading">Conference</h3>
+      <dl class="service-list">
+        {% for item in page.service.conference %}
+          <div>
+            <dt>{{ item.year | escape }}</dt>
+            <dd>{{ item.venues | escape }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </section>
+    <section aria-labelledby="journal-review-heading">
+      <h3 id="journal-review-heading">Journal</h3>
+      <ul class="service-list">
+        {% for journal in page.service.journal %}
+          <li>{{ journal | escape }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
 </section>

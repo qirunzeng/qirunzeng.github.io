@@ -234,8 +234,10 @@ News entries use required `text` for the full archive and optional `home_text`
 for the latest three homepage updates. Both views read `_data/news.yml`.
 A missing or empty `home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
 are validated by the content check. The archive always retains complete news.
-Service displays one Reviewer label and a year/venue list. Page content and
-native disclosures work without JavaScript.
+Service groups reviewer work under Conference and Journal. In `index.md`,
+`service.conference` lists years and venues, and `service.journal` lists journal
+names without years. The groups stack on narrow screens. Page content and native
+disclosures work without JavaScript.
 
 All pages share a 1120px maximum shell, a 200px desktop profile column,
 and a 40px column gap. At 56.25em and below they use one column, with profile links

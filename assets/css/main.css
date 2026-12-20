@@ -823,15 +823,27 @@ a:hover {
   color: inherit;
 }
 
-/* Dates align to a single column across service and teaching. */
+/* Reviewer groups share a row when both have enough room. */
 .service-role {
   margin: 0 0 var(--space-3);
-  color: var(--ink-soft);
-  font-weight: var(--weight-medium);
+  color: var(--muted);
+}
+.service-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4) var(--space-8);
+}
+.service-groups h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
 }
 .service-list {
   display: grid;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
   gap: var(--space-2);
 }
 .service-list > div {
@@ -845,9 +857,8 @@ a:hover {
   font-size: var(--text-meta);
   font-variant-numeric: tabular-nums;
 }
-.service-list dd, .service-list p {
+.service-list dd {
   margin: 0;
-  color: var(--ink-soft);
 }
 .teaching-item {
   display: grid;
