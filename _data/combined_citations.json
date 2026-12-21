@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-21",
   "semantic_method": "public-website",
   "sources": {
     "google_author_id": "sITttdEAAAAJ",
@@ -23,7 +23,7 @@
             "D Tao"
           ],
           "year": 2026,
-          "url": "https://arxiv.org/abs/2610.26967",
+          "url": "https://arxiv.org/pdf/2610.26967",
           "sources": [
             "google"
           ],
@@ -39,7 +39,7 @@
                 "D Tao"
               ],
               "year": 2026,
-              "url": "https://arxiv.org/abs/2610.26967",
+              "url": "https://arxiv.org/pdf/2610.26967",
               "ids": {
                 "arxiv": "2610.26967",
                 "google": "Ic-nJ4S8mrEJ"
@@ -110,7 +110,7 @@
                 "S Wu"
               ],
               "year": 2026,
-              "url": "https://arxiv.org/abs/2610.17760",
+              "url": "https://arxiv.org/pdf/2610.17760",
               "ids": {
                 "arxiv": "2610.17760",
                 "google": "N2oMf4u-6vMJ"
@@ -220,7 +220,7 @@
           "records": [
             {
               "source": "google",
-              "title": "Beyond Reward Suppression: Near-Optimal Offline Attacks on Warm-Start Bandits with Bounded Rewards",
+              "title": "Beyond reward suppression: Near-optimal offline attacks on warm-start bandits with bounded rewards",
               "authors": [
                 "Q Zeng",
                 "M Poon",
@@ -229,7 +229,7 @@
                 "J Zuo"
               ],
               "year": 2026,
-              "url": "https://arxiv.org/abs/2610.10000",
+              "url": "https://arxiv.org/pdf/2610.10000",
               "ids": {
                 "arxiv": "2610.10000",
                 "google": "qUvon8ZkJzcJ"
