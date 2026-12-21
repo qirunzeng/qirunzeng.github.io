@@ -138,14 +138,13 @@ def check_site(root, scholar, source=None):
         if "https://github.com/qirunzeng/VenueRank-Lens" not in links:
             errors.append("Projects page missing the VenueRank Lens repository")
         publications_page = pages[root / "publications/index.html"]
-        for link in publications_page.resource_links:
-            url = link.get("href", "")
-            if (link.get("aria-label", "").startswith("Code for ")
-                    and urlsplit(url).hostname == "github.com" and url not in links):
-                errors.append(f"Projects page missing publication repository: {url}")
         for link in projects.resource_links:
-            if link.get("aria-label", "").startswith("Paper for ") and link.get("href") not in publications_page.targets:
-                errors.append(f"Unknown project paper: {link.get('href')}")
+            label = link.get("aria-label", "")
+            url = link.get("href", "")
+            if label.startswith("GitHub repository for ") and not url.startswith("https://github.com/qirunzeng/"):
+                errors.append(f"Projects page includes a repository outside qirunzeng: {url}")
+            if label.startswith("Paper for ") and url not in publications_page.targets:
+                errors.append(f"Unknown project paper: {url}")
     publications = texts[root / "publications/index.html"]
     if scholar:
         combined = json.loads((source / '_data/combined_citations.json').read_text())

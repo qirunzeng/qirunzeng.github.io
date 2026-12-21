@@ -50,8 +50,9 @@ snapshot conflicts.
 | Research tools and paper repositories | `_data/projects.yml` | `projects.html` and `_includes/project-icon.html` |
 | Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
 
-For each paper with a GitHub Code link, add a Research Code entry with its
-`paper_id`, name, category and short description. Projects reads the repository,
+Projects showcases Qirun’s own repositories with direct contributions.
+Collaborators’ code links stay on Publications. To feature a research project,
+add its `paper_id`, name, category and short description. Projects reads the repository,
 paper URL and venue from the publication. A local `icon` path takes priority over
 the category symbol. Unrecognized categories use a generic code symbol.
 The VenueRank Lens icon comes from [the extension's icon directory](https://github.com/qirunzeng/VenueRank-Lens/blob/main/WebExtension/icons/icon-128.png).

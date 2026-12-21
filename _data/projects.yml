@@ -1,3 +1,4 @@
+# Only list Qirun’s own projects with direct contributions.
 # Research code uses the Code link, paper URL and venue from publications.yml.
 - title: Research Tools
   kind: tools
@@ -43,12 +44,6 @@
       description: >-
         Compare the reach and memory use of algorithms that select influential users under group quotas.
 
-    - name: WEREWOLF
-      category: agents
-      paper_id: werewolf
-      description: >-
-        Study how agent reputation affects the reliability of four self-organizing LLM multi-agent systems.
-
     - name: Fusing Reward and Dueling Feedback
       category: bandits
       paper_id: fusing-reward-dueling
@@ -60,15 +55,3 @@
       paper_id: offline-attacks-warm-start-bandits
       description: >-
         Test how changes to historical ratings affect warm-start bandits on MovieLens and synthetic data.
-
-    - name: HyConUCB
-      category: bandits
-      paper_id: conversational-glb-hybrid-feedback
-      description: >-
-        Evaluate conversational bandits on Yelp recommendations and language model routing tasks.
-
-    - name: e-LC
-      category: statistics
-      paper_id: improved-e-value-thresholds
-      description: >-
-        Compare e-value thresholds for sequential and multiple testing using simulations and S&P 500 data.
