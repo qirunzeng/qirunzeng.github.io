@@ -26,20 +26,20 @@
 - title: Research Code
   kind: code
   items:
-    - name: HyTS-GLB
+    - name: HyTS-GLB: Fusing Reward and Dueling Bandits in GLM
       category: bandits
       paper_id: best-arm-hybrid-feedback
       description: >-
         Measure how many rewards and pairwise comparisons a bandit needs to identify the best arm.
 
-    - name: Fake Data Injection in Stochastic Bandits
+    - name: Fake Data Injection in Attacking Stochastic Bandits
       anchor: bandit-fake-data-injection
       category: robustness
       paper_id: adversarial-bandits-fake-data
       description: >-
         Compare how UCB and Thompson sampling respond to fake observations in stochastic bandits.
 
-    - name: One Rounding Fits All
+    - name: "One Rounding Fits All: Algrithm for Influence Maximization"
       anchor: oneround-im
       category: networks
       paper_id: one-rounding-fits-all
@@ -53,7 +53,7 @@
       description: >-
         Plot regret against the gap between arms for bandits that learn from both rewards and preferences.
 
-    - name: Beyond Reward Suppression
+    - name: Offline Attacks on Warm-Start Bandits with Bounded Rewards
       anchor: bounded-bandit-experiments
       category: robustness
       paper_id: offline-attacks-warm-start-bandits
