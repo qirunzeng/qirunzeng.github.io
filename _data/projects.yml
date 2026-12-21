@@ -14,14 +14,14 @@
         to record a first impression before revealing the authors and venue.
 
     - name: OpenReview Alert
-      category: alerts
-      platform: Python command-line tool
+      icon: /assets/images/openreview-alert.png
+      platform: macOS · Browser · Python
       repository: https://github.com/qirunzeng/OpenReview-Alert
-      setup: quick-start
-      guide: Quick start
+      setup: desktop-and-browser-editions
+      guide: Install guide
       description: >-
-        Hear an alert when OpenReview posts a decision or a new reply.
-        Follow one paper or all your submissions at a venue, with prompts in Chinese.
+        Get an audible alert when OpenReview posts a decision. You can also
+        track new or revised review scores across multiple papers.
 
 - title: Research Code
   kind: code
