@@ -10,6 +10,8 @@ permalink: pretty
 navigation:
   - title: "Publications"
     url: "/publications/"
+  - title: "Projects"
+    url: "/projects/"
   - title: "Teaching"
     url: "/teaching/"
 

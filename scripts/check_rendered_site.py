@@ -130,6 +130,17 @@ def check_site(root, scholar, source=None):
             for marker in ("scholar.google.com", "Google Scholar", "semanticscholar.org", "Semantic Scholar", "Cited by", "<dt>Citations</dt>", "<dt>h-index</dt>", "<dt>i10-index</dt>", "page-stats__source"):
                 if marker in texts[path]:
                     errors.append(f"{name}: disabled Scholar information leaked: {marker}")
+    projects = pages.get(root / "projects/index.html")
+    if "/projects/" not in pages[root / "index.html"].targets or not projects:
+        errors.append("Projects page or homepage navigation link missing")
+    else:
+        links = {link.get("href") for link in projects.resource_links}
+        if "https://github.com/qirunzeng/VenueRank-Lens" not in links:
+            errors.append("Projects page missing the VenueRank Lens repository")
+        publications_page = pages[root / "publications/index.html"]
+        for link in projects.resource_links:
+            if link.get("aria-label", "").startswith("Paper for ") and link.get("href") not in publications_page.targets:
+                errors.append(f"Unknown project paper: {link.get('href')}")
     publications = texts[root / "publications/index.html"]
     if scholar:
         combined = json.loads((source / '_data/combined_citations.json').read_text())

@@ -1058,6 +1058,22 @@ a:hover {
     gap: var(--space-3) var(--space-4);
   }
 }
+/* Keep all three navigation links and the theme control together on phones. */
+@media (max-width: 24em) {
+  .site-header__inner {
+    width: calc(100% - var(--space-2));
+    gap: 0;
+  }
+  .site-nav {
+    column-gap: 0;
+  }
+  .site-nav > a {
+    padding-inline: var(--space-1);
+  }
+  .theme-toggle {
+    margin-left: 0;
+  }
+}
 @media (max-height: 28em), (max-width: 20em) {
   .site-header, .profile {
     position: static;

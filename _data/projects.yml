@@ -1,0 +1,41 @@
+# Research code uses the Code link and venue badge from publications.yml.
+- title: Research Tools
+  items:
+    - name: VenueRank Lens
+      repository: https://github.com/qirunzeng/VenueRank-Lens
+      setup: install
+      description: >-
+        This browser extension shows CCF, ICORE and TH-CPL venue ratings in **Rankings** mode.
+        In **Blind** mode, save an initial assessment before revealing a paper’s authors,
+        venue and citation count. Your reading journal stays on your device.
+        **Off** restores the original page. On arXiv, only blind reading is available.
+
+    - name: OpenReview Alert
+      repository: https://github.com/qirunzeng/openreview-alert
+      setup: quick-start
+      description: >-
+        Get an audible alert when OpenReview posts a decision. This command-line tool
+        can also check for new replies across several papers or all your submissions
+        at a venue. It runs locally and prompts you in Chinese.
+
+- title: Research Code
+  items:
+    - name: HyTS-GLB
+      paper_id: best-arm-hybrid-feedback
+      description: >-
+        Test how combining individual rewards and pairwise comparisons helps identify
+        the best option in a generalized linear bandit. The repository includes the
+        experimental results and scripts to reproduce the paper’s figures.
+
+    - name: OneRound-IM
+      paper_id: one-rounding-fits-all
+      description: >-
+        Compare memory-efficient algorithms for choosing influential users in a social
+        network under partition constraints. The examples cover multi-round influence
+        maximization and revenue maximization.
+
+    - name: Fusing Reward and Dueling Feedback
+      paper_id: fusing-reward-dueling
+      description: >-
+        Explore how a bandit learns from both rewards and pairwise preferences.
+        Run experiments and plot how regret changes as the gaps between options vary.

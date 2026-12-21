@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Projects"
+nav: "Projects"
+permalink: /projects/
+description: "Research tools and code by Qirun Zeng for reading papers, tracking OpenReview decisions, and studying bandits and influence maximization."
+---
+
+<section class="page-section page-section--first" aria-labelledby="projects-heading">
+  {% include section-heading.html level=1 title="Projects" %}
+
+  {% assign papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
+  {% for group in site.data.projects %}
+    <section class="publication-group" aria-labelledby="{{ group.title | slugify }}-heading">
+      <h2 id="{{ group.title | slugify }}-heading">{{ group.title | escape }}</h2>
+      {% for project in group.items %}
+        {% assign repository = project.repository %}
+        {% if project.paper_id %}
+          {% assign paper = papers | where: "id", project.paper_id | first %}
+          {% assign code = paper.links | where: "label", "Code" | first %}
+          {% assign venue = paper.links | where: "paper", true | first %}
+          {% assign repository = code.url %}
+        {% endif %}
+        <article class="publication" id="{{ project.name | slugify }}">
+          <div class="publication__body">
+            <div class="publication__headline" data-publication-row>
+              <h3 class="publication__title">{{ project.name | escape }}</h3>
+              <span class="publication__links">
+                <a class="tag" href="{{ repository | escape }}" aria-label="GitHub repository for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                {% if project.paper_id %}
+                  <a class="tag" href="{{ paper.url | escape }}" aria-label="Paper for {{ project.name | escape }} — {{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">Paper · {{ venue.label | replace: "'", " " | escape }}</a>
+                {% elsif project.setup %}
+                  <a class="tag" href="{{ repository | escape }}#{{ project.setup | escape }}" aria-label="Setup instructions for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">Setup</a>
+                {% endif %}
+              </span>
+            </div>
+            <div class="prose">{{ project.description | markdownify }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</section>
