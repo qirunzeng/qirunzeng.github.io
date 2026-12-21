@@ -505,7 +505,7 @@ a:hover {
 .publication__title, .publication__authors, .publication__venue, .publication__links, .publication__metadata, .publication__abstract p {
   margin: 0;
 }
-.publication__title, .teaching-item__body h2 {
+.publication__title, .teaching-item__body h2, .project__heading h3 {
   color: var(--ink);
   font-size: var(--text-title);
   font-weight: var(--weight-semibold);
@@ -683,6 +683,111 @@ a:hover {
 }
 .section-action span {
   margin-left: var(--space-1);
+}
+
+/* Projects: tool cards and a compact list of papers with code. */
+.projects--tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
+}
+.project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon heading" "summary summary" "links links";
+  gap: var(--space-3);
+  align-items: center;
+  break-inside: avoid;
+}
+.projects--tools .project {
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1rem, 2vw, 1.25rem);
+  border: var(--separator);
+  border-radius: 0.875rem;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper-soft) 40%, var(--paper));
+}
+.project__icon {
+  grid-area: icon;
+  width: 3rem;
+  height: 3rem;
+}
+:where(span).project__icon {
+  display: grid;
+  place-items: center;
+  border-radius: 25%;
+  color: var(--accent);
+  background: var(--accent-soft);
+  background: color-mix(in srgb, currentColor 11%, var(--paper));
+}
+.project__icon svg {
+  width: 56%;
+  height: 56%;
+}
+.project__icon--alerts {
+  color: white;
+  background: linear-gradient(145deg, #327c93, #174360);
+}
+.project__icon--robustness { color: light-dark(#137466, #6edbc3); }
+.project__icon--networks { color: light-dark(#6351a3, #bca9ff); }
+.project__icon--agents { color: light-dark(#a05221, #ffb986); }
+.project__icon--statistics { color: light-dark(#385ca6, #9dbdfb); }
+.project__heading {
+  grid-area: heading;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+.project__heading h3 {
+  margin: 0;
+}
+.project__summary {
+  grid-area: summary;
+  align-self: start;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.project__links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.project__links .tag {
+  gap: var(--space-1);
+}
+.project__links svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: inherit;
+}
+.projects--code .project {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icon heading links" "icon summary links";
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-4);
+}
+.projects--code .project + .project {
+  border-top: var(--separator);
+}
+.projects--code .project:first-child {
+  padding-top: var(--space-1);
+}
+.projects--code .project:last-child {
+  padding-bottom: 0;
+}
+.projects--code .project__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  align-self: start;
+}
+.projects--code .project__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
 }
 
 /* Publication statistics: the same compact type hierarchy, without a box. */
@@ -1037,6 +1142,14 @@ a:hover {
   }
   .publication__metadata > * {
     max-width: 100%;
+  }
+  .projects--code .project {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icon heading" "summary summary" "links links";
+    gap: var(--space-2) var(--space-3);
+  }
+  .projects--code .project__heading {
+    display: block;
   }
   .news-item {
     grid-template-columns: minmax(0, 1fr);

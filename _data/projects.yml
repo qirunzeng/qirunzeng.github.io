@@ -1,41 +1,74 @@
-# Research code uses the Code link and venue badge from publications.yml.
+# Research code uses the Code link, paper URL and venue from publications.yml.
 - title: Research Tools
+  kind: tools
   items:
     - name: VenueRank Lens
+      icon: /assets/images/venuerank-lens.png
+      platform: Browser extension
       repository: https://github.com/qirunzeng/VenueRank-Lens
       setup: install
+      guide: Install guide
       description: >-
-        This browser extension shows CCF, ICORE and TH-CPL venue ratings in **Rankings** mode.
-        In **Blind** mode, save an initial assessment before revealing a paper’s authors,
-        venue and citation count. Your reading journal stays on your device.
-        **Off** restores the original page. On arXiv, only blind reading is available.
+        See CCF, ICORE and TH-CPL rankings as you browse. Switch to blind reading
+        to record a first impression before revealing the authors and venue.
 
     - name: OpenReview Alert
+      category: alerts
+      platform: Python command-line tool
       repository: https://github.com/qirunzeng/openreview-alert
       setup: quick-start
+      guide: Quick start
       description: >-
-        Get an audible alert when OpenReview posts a decision. This command-line tool
-        can also check for new replies across several papers or all your submissions
-        at a venue. It runs locally and prompts you in Chinese.
+        Hear an alert when OpenReview posts a decision or a new reply.
+        Follow one paper or all your submissions at a venue, with prompts in Chinese.
 
 - title: Research Code
+  kind: code
   items:
     - name: HyTS-GLB
+      category: bandits
       paper_id: best-arm-hybrid-feedback
       description: >-
-        Test how combining individual rewards and pairwise comparisons helps identify
-        the best option in a generalized linear bandit. The repository includes the
-        experimental results and scripts to reproduce the paper’s figures.
+        Measure how many rewards and pairwise comparisons a bandit needs to identify the best arm.
+
+    - name: Bandit Fake Data Injection
+      category: robustness
+      paper_id: adversarial-bandits-fake-data
+      description: >-
+        Compare how UCB and Thompson sampling respond to fake observations in stochastic bandits.
 
     - name: OneRound-IM
+      category: networks
       paper_id: one-rounding-fits-all
       description: >-
-        Compare memory-efficient algorithms for choosing influential users in a social
-        network under partition constraints. The examples cover multi-round influence
-        maximization and revenue maximization.
+        Compare the reach and memory use of algorithms that select influential users under group quotas.
+
+    - name: WEREWOLF
+      category: agents
+      paper_id: werewolf
+      description: >-
+        Study how agent reputation affects the reliability of four self-organizing LLM multi-agent systems.
 
     - name: Fusing Reward and Dueling Feedback
+      category: bandits
       paper_id: fusing-reward-dueling
       description: >-
-        Explore how a bandit learns from both rewards and pairwise preferences.
-        Run experiments and plot how regret changes as the gaps between options vary.
+        Plot regret against the gap between arms for bandits that learn from both rewards and preferences.
+
+    - name: Bounded Bandit Experiments
+      category: robustness
+      paper_id: offline-attacks-warm-start-bandits
+      description: >-
+        Test how changes to historical ratings affect warm-start bandits on MovieLens and synthetic data.
+
+    - name: HyConUCB
+      category: bandits
+      paper_id: conversational-glb-hybrid-feedback
+      description: >-
+        Evaluate conversational bandits on Yelp recommendations and language model routing tasks.
+
+    - name: e-LC
+      category: statistics
+      paper_id: improved-e-value-thresholds
+      description: >-
+        Compare e-value thresholds for sequential and multiple testing using simulations and S&P 500 data.

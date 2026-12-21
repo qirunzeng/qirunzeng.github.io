@@ -1,0 +1,31 @@
+{% if include.project.icon %}
+  <img class="project__icon" src="{{ include.project.icon | relative_url }}" width="48" height="48" alt="">
+{% else %}
+  {% assign category = include.project.category | default: "code" %}
+  <span class="project__icon project__icon--{{ category | escape }}" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      {% case category %}
+        {% when "alerts" %}
+          <path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1c0-1 2-2 2-6ZM10 20a2.5 2.5 0 0 0 4 0M12 2v2"/>
+          <path d="M2 10a10 10 0 0 1 2-6m16 0a10 10 0 0 1 2 6" stroke="#97f3da"/>
+        {% when "bandits" %}
+          <path d="M3 4v16h18M6 14l5-6 4 4 6-8"/>
+          <g fill="currentColor" stroke="none">
+            <circle cx="6" cy="14" r="1.7"/><circle cx="11" cy="8" r="1.7"/>
+            <circle cx="15" cy="12" r="1.7"/><circle cx="21" cy="4" r="1.7"/>
+          </g>
+        {% when "robustness" %}
+          <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.6 4.8-5"/>
+        {% when "networks" %}
+          <path d="m10.7 7.2-5.4 9.6m8-9.6 5.4 9.6M6.5 19h11"/>
+          <circle cx="12" cy="5" r="2.5"/><circle cx="4" cy="19" r="2.5"/><circle cx="20" cy="19" r="2.5"/>
+        {% when "agents" %}
+          <path d="M5 4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-5 3V6a2 2 0 0 1 2-2ZM8 16v.5a2 2 0 0 0 2 2h6l5 3V11a2 2 0 0 0-2-2M7 8.5h5"/>
+        {% when "statistics" %}
+          <path d="M2 18c6 0 5-13 10-13s4 13 10 13M2 21h20M12 10v1m0 4v2"/>
+        {% else %}
+          <path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>
+      {% endcase %}
+    </svg>
+  </span>
+{% endif %}
