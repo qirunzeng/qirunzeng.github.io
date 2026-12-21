@@ -32,25 +32,29 @@
       description: >-
         Measure how many rewards and pairwise comparisons a bandit needs to identify the best arm.
 
-    - name: Bandit Fake Data Injection
+    - name: Fake Data Injection in Stochastic Bandits
+      anchor: bandit-fake-data-injection
       category: robustness
       paper_id: adversarial-bandits-fake-data
       description: >-
         Compare how UCB and Thompson sampling respond to fake observations in stochastic bandits.
 
-    - name: OneRound-IM
+    - name: One Rounding Fits All
+      anchor: oneround-im
       category: networks
       paper_id: one-rounding-fits-all
       description: >-
         Compare the reach and memory use of algorithms that select influential users under group quotas.
 
-    - name: Fusing Reward and Dueling Feedback
+    - name: Fusing Reward and Dueling Feedback in Stochastic Bandits
+      anchor: fusing-reward-and-dueling-feedback
       category: bandits
       paper_id: fusing-reward-dueling
       description: >-
         Plot regret against the gap between arms for bandits that learn from both rewards and preferences.
 
-    - name: Bounded Bandit Experiments
+    - name: Beyond Reward Suppression
+      anchor: bounded-bandit-experiments
       category: robustness
       paper_id: offline-attacks-warm-start-bandits
       description: >-

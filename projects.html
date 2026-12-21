@@ -28,7 +28,7 @@ description: "Qirun Zeng’s tools for reading papers and tracking OpenReview de
               {% assign meta = meta | append: " " | append: year %}
             {% endif %}
           {% endif %}
-          <article class="project" id="{{ project.name | slugify }}">
+          <article class="project" id="{{ project.anchor | default: project.name | slugify }}">
             {% include project-icon.html project=project %}
             <header class="project__heading">
               <h3>{{ project.name | escape }}</h3>
@@ -40,7 +40,7 @@ description: "Qirun Zeng’s tools for reading papers and tracking OpenReview de
                 {% include icon.html name="github" %}GitHub
               </a>
               {% if project.paper_id %}
-                <a class="tag" href="{{ paper.url | escape }}" aria-label="Paper for {{ project.name | escape }} — {{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">
+                <a class="tag" href="{{ paper.url | escape }}" aria-label="Paper for {% unless paper.title contains project.name %}{{ project.name | escape }} — {% endunless %}{{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/>
                   </svg>
