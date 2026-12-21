@@ -15,7 +15,7 @@
     - name: OpenReview Alert
       category: alerts
       platform: Python command-line tool
-      repository: https://github.com/qirunzeng/openreview-alert
+      repository: https://github.com/qirunzeng/OpenReview-Alert
       setup: quick-start
       guide: Quick start
       description: >-
