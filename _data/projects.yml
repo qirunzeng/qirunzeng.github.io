@@ -3,7 +3,7 @@
 - title: Research Tools
   kind: tools
   items:
-    - name: VenueRank Lens
+    - name: "VenueRank Lens"
       icon: /assets/images/venuerank-lens.png
       platform: Browser extension
       repository: https://github.com/qirunzeng/VenueRank-Lens
@@ -13,7 +13,7 @@
         See CCF, ICORE and TH-CPL rankings as you browse. Switch to blind reading
         to record a first impression before revealing the authors and venue.
 
-    - name: OpenReview Alert
+    - name: "OpenReview Alert"
       icon: /assets/images/openreview-alert.png
       platform: macOS · Browser · Python
       repository: https://github.com/qirunzeng/OpenReview-Alert
@@ -26,34 +26,35 @@
 - title: Research Code
   kind: code
   items:
-    - name: HyTS-GLB: Fusing Reward and Dueling Bandits in GLM
+    - name: "HyTS-GLB: Fusing Reward and Dueling Bandits in GLM"
+      anchor: hyts-glb
       category: bandits
       paper_id: best-arm-hybrid-feedback
       description: >-
         Measure how many rewards and pairwise comparisons a bandit needs to identify the best arm.
 
-    - name: Fake Data Injection in Attacking Stochastic Bandits
+    - name: "Fake Data Injection in Attacking Stochastic Bandits"
       anchor: bandit-fake-data-injection
       category: robustness
       paper_id: adversarial-bandits-fake-data
       description: >-
         Compare how UCB and Thompson sampling respond to fake observations in stochastic bandits.
 
-    - name: "One Rounding Fits All: Algrithm for Influence Maximization"
+    - name: "One Rounding Fits All: Algorithm for Influence Maximization"
       anchor: oneround-im
       category: networks
       paper_id: one-rounding-fits-all
       description: >-
         Compare the reach and memory use of algorithms that select influential users under group quotas.
 
-    - name: Fusing Reward and Dueling Feedback in Stochastic Bandits
+    - name: "Fusing Reward and Dueling Feedback in Stochastic Bandits"
       anchor: fusing-reward-and-dueling-feedback
       category: bandits
       paper_id: fusing-reward-dueling
       description: >-
         Plot regret against the gap between arms for bandits that learn from both rewards and preferences.
 
-    - name: Offline Attacks on Warm-Start Bandits with Bounded Rewards
+    - name: "Offline Attacks on Warm-Start Bandits with Bounded Rewards"
       anchor: bounded-bandit-experiments
       category: robustness
       paper_id: offline-attacks-warm-start-bandits
