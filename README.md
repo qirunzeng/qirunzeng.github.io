@@ -234,7 +234,7 @@ News entries use required `text` for the full archive and optional `home_text`
 for the latest three homepage updates. Both views read `_data/news.yml`.
 A missing or empty `home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
 are validated by the content check. The archive always retains complete news.
-Service groups reviewer work under Conference and Journal. In `index.md`,
+Service groups reviewer work under Conference Reviewer and Journal Reviewer. In `index.md`,
 `service.conference` lists years and venues, and `service.journal` lists journal
 names without years. The groups stack on narrow screens. Page content and native
 disclosures work without JavaScript.

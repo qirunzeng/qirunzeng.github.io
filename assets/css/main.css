@@ -824,10 +824,6 @@ a:hover {
 }
 
 /* Reviewer groups share a row when both have enough room. */
-.service-role {
-  margin: 0 0 var(--space-3);
-  color: var(--muted);
-}
 .service-groups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
