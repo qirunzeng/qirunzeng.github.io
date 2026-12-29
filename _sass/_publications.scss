@@ -111,6 +111,7 @@
   .publication-filter:has(input:checked:not([value="all"])) ~ .publication-group {
     display: none;
     margin-top: 0;
+    > .section-heading { display: none; }
   }
   @each $type in conference, preprints, journal {
     .publication-filter:has([value="#{$type}"]:checked) ~ #group-#{$type} { display: block; }
