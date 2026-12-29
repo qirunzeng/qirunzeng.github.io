@@ -1,5 +1,3 @@
-{% assign citation = site.data.publication_citations.papers[include.paper.id] %}
-{% assign combined = site.data.combined_citations.papers[include.paper.id] %}
 <details class="publication__disclosure">
   <summary>
     <span class="publication__expand-label">Abstract and details</span>
@@ -15,17 +13,6 @@
         </span>
       {% endif %}
       {% if include.paper.doi %}<a class="publication__doi" href="https://doi.org/{{ include.paper.doi }}" target="_blank" rel="noopener noreferrer">DOI {{ include.paper.doi }}</a>{% endif %}
-      {% if site.data.features.scholar_enabled == true %}
-        {% if combined and combined.count > 0 %}
-          {% assign citation_url = '/citations/' | append: include.paper.id | append: '/' %}
-          <a class="publication__citations" href="{{ citation_url | relative_url }}" aria-label="Cited by {{ combined.count }} – {{ include.paper.title | escape }}">Cited by {{ combined.count }}</a>
-        {% elsif combined == nil and site.data.combined_citations %}
-          {% assign citation_url = '/citations/' | append: include.paper.id | append: '/' %}
-          <a class="publication__citations" href="{{ citation_url | relative_url }}" aria-label="Citations pending update – {{ include.paper.title | escape }}">Citations pending update</a>
-        {% elsif combined == nil and citation and citation.citations > 0 %}
-          <a class="publication__citations" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=sITttdEAAAAJ&amp;citation_for_view={{ citation.scholar_id }}" aria-label="Cited by {{ citation.citations }} – {{ include.paper.title | escape }}" target="_blank" rel="noopener noreferrer">Cited by {{ citation.citations }}</a>
-        {% endif %}
-      {% endif %}
     </p>
 
     {% if include.paper.abstract or include.paper.abstract_status %}

@@ -74,7 +74,7 @@ h1, .section-heading h2 {
   letter-spacing: -.018em;
 }
 h1 { font-size: var(--display); }
-h3, .citation-records h2 {
+h3 {
   font: 600 var(--title)/1.4 var(--sans);
   letter-spacing: -.01em;
   text-wrap: pretty;
@@ -111,7 +111,7 @@ img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--selection); color: var(--ink); }
 [hidden] { display: none !important; }
 main:focus { outline: none; }
-.visually-hidden {
+@mixin visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -119,6 +119,7 @@ main:focus { outline: none; }
   white-space: nowrap;
   overflow: hidden;
 }
+.visually-hidden { @include visually-hidden; }
 .skip-link {
   position: fixed;
   z-index: 10;
@@ -149,11 +150,9 @@ main:focus { outline: none; }
   margin-bottom: 1rem;
 }
 .section-heading:has(h1) { margin-bottom: 1.5rem; }
-.section-action, .citation-back, .citation-pagination {
+.section-action {
   font-size: var(--meta);
   font-weight: 500;
-}
-.section-action {
   display: inline-flex;
   align-items: baseline;
   gap: .375rem;
@@ -186,7 +185,7 @@ summary:hover {
   text-underline-offset: .18em;
 }
 
-/* The same compact resource links are used by papers, projects and courses. */
+/* The same compact resource links are used by papers and courses. */
 .tag {
   display: inline-flex;
   min-height: 28px;
@@ -226,7 +225,7 @@ summary:hover {
   /* Add reach on touch screens without scaling up the visible tag. */
   a.tag { position: relative; margin-block: 8px; }
   a.tag::after { content: ""; position: absolute; inset: -9px -1px; }
-  .section-action, .citation-back a, .citation-pagination a {
+  .section-action {
     display: inline-block;
     padding-block: .75rem;
   }

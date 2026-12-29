@@ -1,4 +1,4 @@
-"""Exercise publication references in both full and compact news copy."""
+"""Exercise news and project references against the publication catalog."""
 
 import json
 from pathlib import Path
@@ -11,14 +11,16 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class NewsContentTests(unittest.TestCase):
-    def check_news(self, news):
+class ContentTests(unittest.TestCase):
+    def check_news(self, news, projects=None):
         with tempfile.TemporaryDirectory() as directory:
             fixture = Path(directory)
-            for relative in ("_data/publications.yml", "_data/features.json"):
+            for relative in ("_data/publications.yml", "_data/projects.yml"):
                 target = fixture / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)
+            if projects is not None:
+                (fixture / "_data/projects.yml").write_text(json.dumps(projects), encoding="utf-8")
             # JSON is valid YAML, so fixtures need no additional Python dependency.
             (fixture / "index.md").write_text(
                 '---\n' + json.dumps({"selected_publications": ["werewolf"]}) + '\n---\n\nIntroduction.\n',
@@ -53,3 +55,15 @@ class NewsContentTests(unittest.TestCase):
         result = self.check_news({"text": "Full news", "home_text": 42})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("News home_text must be a string", result.stderr)
+
+    def test_unknown_project_paper_is_rejected(self):
+        projects = [{"kind": "code", "items": [{"name": "Missing", "paper_id": "missing"}]}]
+        result = self.check_news({"text": "News"}, projects)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing paper or venue for project: missing", result.stderr)
+
+    def test_collaborator_repository_stays_off_projects(self):
+        projects = [{"kind": "code", "items": [{"name": "WEREWOLF", "paper_id": "werewolf"}]}]
+        result = self.check_news({"text": "News"}, projects)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing or external project repository: WEREWOLF", result.stderr)

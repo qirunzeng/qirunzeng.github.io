@@ -7,11 +7,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: .375rem;
 }
-.publication__title a, .citation-records h2 a {
+.publication__title a {
   color: var(--ink);
   text-decoration: none;
 }
-.publication__title a:is(:hover,:focus-visible), .citation-records h2 a:is(:hover,:focus-visible) {
+.publication__title a:is(:hover,:focus-visible) {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -33,10 +33,9 @@
   vertical-align: .12em;
 }
 .publication-note {
-  margin-bottom: 1.25rem;
+  margin-top: .75rem;
   font-size: var(--small);
 }
-.publication-sequence + .publication-note { margin: .75rem 0 0; }
 .publication__links { margin-top: .25rem; }
 @container (min-width: 40rem) {
   .publication {
@@ -72,4 +71,47 @@
 .publication__abstract h4 {
   margin: .875rem 0 .25rem;
   font: 600 var(--meta)/1.5 var(--sans);
+}
+
+/* The complete list remains readable in browsers without :has(). */
+.publication-filter, .publication-group--empty { display: none; }
+@media screen {
+  .publication-filter:has(input) {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 0 clamp(.5rem, 2vw, 1.25rem);
+    margin: -.75rem 0 1.5rem;
+    padding: 0;
+    border: none;
+    border-bottom: var(--line);
+  }
+  .publication-filter input { @include visually-hidden; }
+  .publication-filter span {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: var(--meta);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .publication-filter span:hover { color: var(--accent); }
+  .publication-filter input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .publication-filter input:checked + span {
+    border-color: currentColor;
+    color: var(--accent);
+  }
+  .publication-filter:has(input:checked:not([value="all"])) ~ .publication-group {
+    display: none;
+    margin-top: 0;
+  }
+  @each $type in conference, preprints, journal {
+    .publication-filter:has([value="#{$type}"]:checked) ~ #group-#{$type} { display: block; }
+  }
 }

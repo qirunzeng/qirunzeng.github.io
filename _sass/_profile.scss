@@ -122,12 +122,6 @@
     justify-content: center;
   }
   .page-home .profile__links :is(a, button):hover { background: var(--tint); }
-  .page-home .profile__links span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
+  .page-home .profile__links span { @include visually-hidden; }
   .page-home .brand-icon { width: 1.25rem; height: 1.25rem; }
 }

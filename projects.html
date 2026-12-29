@@ -6,18 +6,26 @@ permalink: /projects/
 description: "Qirun Zeng’s tools for reading papers and tracking OpenReview decisions, with research code for stochastic bandits and influence maximization."
 ---
 
-<section class="page-section page-section--first" aria-labelledby="projects-heading">
-  {% include section-heading.html level=1 title="Projects" %}
+{% include section-heading.html level=1 title="Projects" %}
 
-  {% assign papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
-  {% for group in site.data.projects %}
-    <section class="page-section" aria-labelledby="{{ group.title | slugify }}-heading">
-      {% include section-heading.html level=2 title=group.title %}
-      <div class="projects projects--{{ group.kind }}{% if group.kind == "code" %} entry-list{% endif %}">
+{% assign papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
+{% for group in site.data.projects %}
+  {% assign heading = group.title | slugify | append: "-heading" %}
+  <section class="page-section projects" aria-labelledby="{{ heading }}">
+    {% include section-heading.html title=group.title %}
+    <table class="project-list" aria-labelledby="{{ heading }}">
+      <thead>
+        <tr>
+          <th scope="col">GitHub repository</th>
+          <th scope="col">{% if group.kind == 'code' %}Experiments{% else %}Description{% endif %}</th>
+          <th scope="col">{% if group.kind == 'code' %}Paper{% else %}Setup{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
         {% for project in group.items %}
           {% include project.html project=project papers=papers %}
         {% endfor %}
-      </div>
-    </section>
-  {% endfor %}
-</section>
+      </tbody>
+    </table>
+  </section>
+{% endfor %}

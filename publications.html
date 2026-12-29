@@ -6,16 +6,19 @@ permalink: /publications/
 description: "Research publications by Qirun Zeng."
 ---
 
-<section class="page-section page-section--first">
-  {% include section-heading.html level=1 title="Publications" %}
+{% include section-heading.html level=1 title="Publications" %}
 
-  {% include publication-stats.html %}
+<div class="publication-sequence">
+  <fieldset class="publication-filter">
+    <legend class="visually-hidden">Filter publications by type</legend>
+    <label><input type="radio" name="publication-type" value="all" checked><span>All</span></label>
+    {% for group in site.data.publications.groups %}
+      <label><input type="radio" name="publication-type" value="{{ group.key }}"><span>{{ group.label }}</span></label>
+    {% endfor %}
+  </fieldset>
 
-  {% include publication-note.html %}
-
-  <div class="publication-sequence">
-    {% include publication-group.html id="conference" title="Conference Proceedings" papers=site.data.publications.conference %}
-    {% include publication-group.html id="journal" title="Journal Articles" papers=site.data.publications.journal %}
-    {% include publication-group.html id="preprints" title="Preprints" papers=site.data.publications.preprints %}
-  </div>
-</section>
+  {% for group in site.data.publications.groups %}
+    {% assign papers = site.data.publications[group.key] %}
+    {% include publication-group.html title=group.title id=group.key papers=papers %}
+  {% endfor %}
+</div>

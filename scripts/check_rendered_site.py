@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check built HTML, metadata, local links, anchors, and Scholar visibility offline."""
+"""Check built HTML, metadata, local links, anchors, and redirects offline."""
 
 import argparse
 from collections import Counter
@@ -48,7 +48,7 @@ class Page(HTMLParser):
             self.in_main = True
         if tag == "img":
             self.images.append((attrs, self.in_main))
-        if tag == "a" and {"tag", "publication__citations"}.intersection(attrs.get("class", "").split()):
+        if tag == "a" and ("tag" in attrs.get("class", "").split() or "aria-label" in attrs):
             self.resource_links.append(attrs)
         if tag == "button" and "data-copy-email" in attrs:
             self.email_buttons.append(attrs)
@@ -73,7 +73,7 @@ class Page(HTMLParser):
             self.schema_text = None
 
 
-def check_site(root, scholar, source=None):
+def check_site(root, source=None):
     source = source or Path(__file__).resolve().parents[1]
     texts = {path: path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
     pages = {path: Page(text) for path, text in texts.items()}
@@ -140,10 +140,13 @@ def check_site(root, scholar, source=None):
                            and email in button.get('aria-label', '')
                            and 'hidden' in button for button in page.email_buttons):
                     errors.append(f"{name}: accessible progressive email copy button missing")
-        if not scholar:
-            for marker in ("scholar.google.com", "Google Scholar", "semanticscholar.org", "Semantic Scholar", "Cited by", "<dt>Citations</dt>", "<dt>h-index</dt>", "<dt>i10-index</dt>", "page-stats__source"):
-                if marker in texts[path]:
-                    errors.append(f"{name}: disabled Scholar information leaked: {marker}")
+            if any(url.startswith("/citations/") for url in page.targets):
+                errors.append(f"{name}: link to retired citation records")
+        if name.startswith("citations/"):
+            suffix = name.removeprefix("citations/").removesuffix("index.html").strip("/")
+            destination = "/publications/" + (f"#paper-{suffix}" if suffix else "")
+            if destination not in page.targets or f'content="0; url={destination}"' not in texts[path]:
+                errors.append(f"{name}: expected redirect to {destination}")
     projects = pages.get(root / "projects/index.html")
     if "/projects/" not in pages[root / "index.html"].targets or not projects:
         errors.append("Projects page or homepage navigation link missing")
@@ -160,50 +163,11 @@ def check_site(root, scholar, source=None):
             if label.startswith("Paper for ") and url not in publications_page.targets:
                 errors.append(f"Unknown project paper: {url}")
     publications = texts[root / "publications/index.html"]
-    if scholar:
-        combined = json.loads((source / '_data/combined_citations.json').read_text())
-        configured = json.loads((source / '_data/citation_sources.json').read_text())['papers']
-        index = texts[root / 'citations/index.html']
-        if 'class="citation-entry"' in index:
-            errors.append('Citation overview must not contain citing-paper lists')
-        for configured_paper in configured:
-            paper_id = configured_paper['id']
-            paper = combined['papers'].get(paper_id)
-            relative = f'citations/{paper_id}/index.html'
-            detail = texts.get(root / relative, '')
-            if f'/citations/{paper_id}/' not in index:
-                errors.append(f'Citation overview missing link for {paper_id}')
-            if paper is None:
-                if 'Citation data pending update.' not in detail or 'class="citation-entry"' in detail:
-                    errors.append(f'{relative}: missing or incorrect pending citation state')
-                if f'/citations/{paper_id}/' not in publications:
-                    errors.append(f'Publication missing pending citation link for {paper_id}')
-                continue
-            if detail.count('class="citation-entry"') != paper['count']:
-                errors.append(f'{relative}: incorrect number of citing papers')
-            if paper['count'] and f'/citations/{paper_id}/' not in publications:
-                errors.append(f'Publication missing citation-page link for {paper_id}')
-            if not paper['count'] and 'No citations recorded in the latest update.' not in detail:
-                errors.append(f'{relative}: missing empty citation state')
-            article = re.search(r'<article class="publication" id="paper-' + re.escape(paper_id) + r'">(.*?)</article>', publications, re.S)
-            if not paper['count'] and article and 'Cited by' in article.group(1):
-                errors.append(f'Publication {paper_id}: zero union count must not fall back to a source count')
-        if 'aria-label="Combined citation statistics"' in texts[root / 'index.html']:
-            errors.append('Homepage introduction must not contain citation statistics')
-        for path in ('publications/index.html', 'citations/index.html'):
-            text = texts[root / path]
-            if len(combined['papers']) < len(configured):
-                coverage = f"Citation data covers {len(combined['papers'])} of {len(configured)} papers."
-                if coverage not in text:
-                    errors.append(f'{path}: missing partial citation coverage')
-            for label, key in (('Citations', 'total_citations'), ('h-index', 'h_index')):
-                if not re.search(r'<dt>' + label + r'</dt>\s*<dd>' + str(combined[key]) + r'</dd>', text):
-                    errors.append(f'{path}: combined {label} missing or incorrect')
-    if scholar and ("scholar.google.com" not in publications or "page-stats__source" not in publications):
-        errors.append("Enabled Scholar profile/source missing")
-    for marker in ("Conference papers", "By venue"):
-        if marker not in publications:
-            errors.append(f"Publication statistics missing: {marker}")
+    if re.findall(r'name="publication-type" value="([^"]+)"', publications) != ["all", "conference", "preprints", "journal"]:
+        errors.append("Incomplete publication filters")
+    for marker in ("Cited by ", "Citation list", "<dt>Citations</dt>", "h-index", "By venue"):
+        if marker in publications:
+            errors.append(f"Retired publication metric: {marker}")
     urls = ET.parse(root / "sitemap.xml").findall("{*}url/{*}loc")
     sitemap_paths = {urlsplit(item.text).path for item in urls}
     expected_paths = set()
@@ -215,13 +179,12 @@ def check_site(root, scholar, source=None):
         errors.append(f"Unexpected sitemap entries: {sitemap_paths}")
     if errors:
         raise ValueError("\n".join(errors))
-    print(f"Rendered checks passed: {len(pages)} pages, Scholar {'enabled' if scholar else 'disabled'}.")
+    print(f"Rendered checks passed: {len(pages)} pages including legacy redirects.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--scholar", choices=("true", "false"), required=True)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
-    check_site(args.directory.resolve(), args.scholar == "true", args.source.resolve())
+    check_site(args.directory.resolve(), args.source.resolve())

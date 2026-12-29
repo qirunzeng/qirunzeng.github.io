@@ -1,74 +1,68 @@
-.projects--tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
+.projects { container-type: inline-size; }
+.projects .section-heading { margin-bottom: .5rem; }
+.project-list {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
 }
-.project {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "icon heading" "summary summary" "links links";
-  align-items: center;
-  gap: .75rem;
+.project-list th, .project-list td {
+  padding-block: .875rem;
+  padding-inline: 0;
+  vertical-align: top;
 }
-.projects--tools .project {
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(1rem, 2vw, 1.25rem);
-  border: var(--line);
-  border-radius: .875rem;
-  background: var(--surface);
-}
-.project__icon {
-  grid-area: icon;
-  width: 3rem;
-  height: 3rem;
-}
-.project__heading { grid-area: heading; }
-.project__heading span {
+.project-list thead th {
   color: var(--muted);
   font-size: var(--meta);
+  font-weight: 500;
+  padding-block: .25rem .625rem;
 }
-.project__summary {
-  grid-area: summary;
-  align-self: start;
-  max-width: var(--measure);
+.project-list tbody tr { border-top: var(--line); }
+.project-list th:first-child {
+  width: 29%;
+  padding-right: 1rem;
 }
-.project__links { grid-area: links; }
-.projects--code {
-  container-type: inline-size;
+.project-list th:last-child, .project__reference {
+  text-align: right;
+  width: 8rem;
 }
-.projects--code .project {
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: .5rem .875rem;
-}
-.projects--code .project__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  align-self: start;
-  margin-top: .125rem;
-}
-span.project__icon {
-  display: grid;
-  place-items: center;
-  border-radius: 25%;
-  background: var(--tint);
+.project__repo {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .5rem;
   color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  text-wrap: pretty;
 }
-.project__icon svg { width: 56%; height: 56%; }
-@container (min-width: 31rem) {
-  .projects--code .project {
-    grid-template-areas: "icon heading" "icon summary" "icon links";
-  }
+.project__repo img { flex: none; }
+.project__repo:hover, .project__repo:focus-visible { text-decoration: underline; }
+.project__summary { text-wrap: pretty; }
+.project__reference {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--meta);
+  line-height: 1.58rem;
 }
-@container (min-width: 43rem) {
-  .projects--code .project {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "icon heading links" "icon summary links";
-    column-gap: 1.25rem;
-  }
-  .projects--code .project__heading {
-    display: flex;
-    flex-wrap: wrap;
+
+/* In one column the reference sits next to the repository name. */
+@container (max-width: 40rem) {
+  .project-list, .project-list tbody { display: block; }
+  .project-list thead { @include visually-hidden; }
+  .project-list tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    column-gap: .875rem;
+    gap: .375rem 1rem;
+    padding-block: var(--row-gap);
   }
+  .project-list th:first-child, .project-list td { width: auto; padding: 0; }
+  .project__reference { grid-area: 1 / 2; }
+  .project__summary { grid-column: 1/-1; }
+}
+@media (any-pointer: coarse) {
+  .project-list a {
+    position: relative;
+    padding-block: .625rem;
+    margin-block: -.625rem;
+  }
+  .project__reference a { display: inline-block; }
 }

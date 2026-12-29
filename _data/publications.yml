@@ -1,25 +1,15 @@
 # Each paper URL is defined once here. Badges with paper: true and News
 # references such as [link text][paper:werewolf] share that URL.
-venue_order:
-  - "NeurIPS"
-  - "ICML"
-  - "KDD"
-  - "EMNLP"
-  - "arXiv"
-
-metrics:
-  - scholar_key: "total_citations"
-    label: "Citations"
-  - scholar_key: "h_index"
-    label: "h-index"
-  - scholar_key: "i10_index"
-    label: "i10-index"
-  - publication_key: "conference"
-    label: "Conference papers"
-  - publication_key: "journal"
-    label: "Journal papers"
-  - publication_key: "preprints"
-    label: "Preprints"
+groups:
+  - key: conference
+    label: Conf
+    title: Conference Proceedings
+  - key: preprints
+    label: Preprint
+    title: Preprints
+  - key: journal
+    label: Journal
+    title: Journal Articles
 
 conference:
   - id: "one-rounding-fits-all"
@@ -43,7 +33,6 @@ conference:
       - name: "Yi Yu"
       - name: "Dacheng Tao"
     venue: "In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
-    venue_group: "KDD"
     links:
       - label: "KDD'2026"
         paper: true
@@ -65,7 +54,6 @@ conference:
       - name: "Xiangxiang Dai"
       - name: "Jinhang Zuo"
     venue: "In Findings of the Association for Computational Linguistics: EMNLP 2026"
-    venue_group: "EMNLP"
     links:
       - label: "EMNLP'2026"
         paper: true
@@ -90,7 +78,6 @@ conference:
       - name: "Fang Kong"
       - name: "Jinhang Zuo"
     venue: "In Proceedings of the 40th Annual Conference on Neural Information Processing Systems"
-    venue_group: "NeurIPS"
     links:
       - label: "NeurIPS'2026"
         paper: true
@@ -114,7 +101,6 @@ conference:
       - name: "Xuchuang Wang"
       - name: "Jinhang Zuo"
     venue: "In Proceedings of the 40th Annual Conference on Neural Information Processing Systems"
-    venue_group: "NeurIPS"
     links:
       - label: "NeurIPS'2026"
         paper: true
@@ -138,7 +124,6 @@ conference:
       - name: "John C. S. Lui"
       - name: "Adam Wierman"
     venue: "In Proceedings of the 42nd International Conference on Machine Learning"
-    venue_group: "ICML"
     links:
       - label: "ICML'2025"
         paper: true
@@ -169,7 +154,6 @@ preprints:
       - name: "Qixin Zhang"
       - name: "Jinhang Zuo"
     venue: "arXiv preprint arXiv:2610.10000"
-    venue_group: "arXiv"
     links:
       - label: "arXiv"
         paper: true
@@ -191,7 +175,6 @@ preprints:
         me: true
       - name: "Jinhang Zuo"
     venue: "arXiv preprint arXiv:2610.35262"
-    venue_group: "arXiv"
     links:
       - label: "arXiv"
         paper: true
@@ -217,7 +200,6 @@ preprints:
       - name: "Qixin Zhang"
       - name: "Weiwei Zhuang"
     venue: "arXiv preprint arXiv:2610.11186"
-    venue_group: "arXiv"
     links:
       - label: "arXiv"
         paper: true

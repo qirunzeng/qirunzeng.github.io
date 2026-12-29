@@ -1,31 +1,30 @@
-{% assign repository = include.project.repository %}
-{% assign meta = include.project.platform %}
-{% if include.project.paper_id %}
-  {% assign paper = include.papers | where: "id", include.project.paper_id | first %}
+{% assign item = include.project %}
+{% if item.paper_id %}
+  {% assign paper = include.papers | where: "id", item.paper_id | first %}
   {% assign code = paper.links | where: "label", "Code" | first %}
   {% assign venue = paper.links | where: "paper", true | first %}
   {% assign repository = code.url %}
-  {% assign meta = venue.label | replace: "'", " " %}
-  {% if meta == "arXiv" %}
+  {% assign label = venue.label | replace: "'", " " %}
+  {% if label == "arXiv" %}
     {% assign year = paper.publication_date_iso | slice: 0, 4 %}
-    {% assign meta = meta | append: " " | append: year %}
+    {% assign label = label | append: " " | append: year %}
   {% endif %}
+{% else %}
+  {% assign repository = item.repository %}
 {% endif %}
-<article class="project" id="{{ include.project.anchor | default: include.project.name | slugify }}">
-  {% include project-icon.html project=include.project %}
-  <header class="project__heading">
-    <h3>{{ include.project.name | escape }}</h3>
-    <span>{{ meta | escape }}</span>
-  </header>
-  <p class="project__summary">{{ include.project.description | escape }}</p>
-  <div class="project__links resource-links">
-    {% assign repo_name = repository | remove: "https://github.com/" %}
-    {% include resource-link.html url=repository label="GitHub" name="GitHub repository" context=include.project.name hint=repo_name %}
-    {% if include.project.paper_id %}
-      {% include resource-link.html url=paper.url label="Paper" context=include.project.name hint=paper.title %}
-    {% elsif include.project.setup %}
-      {% assign guide_url = repository | append: "#" | append: include.project.setup %}
-      {% include resource-link.html url=guide_url label=include.project.guide context=include.project.name %}
+<tr id="{{ item.anchor | default: item.name | slugify }}">
+  <th scope="row">
+    <a class="project__repo" href="{{ repository | escape }}" aria-label="GitHub repository for {{ item.name | escape }}" title="{{ repository | remove: 'https://github.com/' | escape }}" target="_blank" rel="noopener noreferrer">
+      {% if item.icon %}<img src="{{ item.icon | relative_url | escape }}" width="24" height="24" alt="">{% endif %}
+      {{ item.name | escape }}
+    </a>
+  </th>
+  <td class="project__summary">{{ item.description | escape }}</td>
+  <td class="project__reference">
+    {% if item.paper_id %}
+      <a href="{{ paper.url | relative_url | escape }}" aria-label="Paper for {{ item.name | escape }}, {{ label | escape }}" title="{{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">{{ label | escape }}</a>
+    {% elsif item.setup %}
+      <a href="{{ repository | escape }}#{{ item.setup | escape }}" aria-label="Install guide for {{ item.name | escape }}" target="_blank" rel="noopener noreferrer">Install guide</a>
     {% endif %}
-  </div>
-</article>
+  </td>
+</tr>

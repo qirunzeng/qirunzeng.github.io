@@ -8,5 +8,5 @@
       {% if paper %}{% include publication.html paper=paper compact=true %}{% endif %}
     {% endfor %}
   </div>
-  {% include publication-note.html paper_ids=page.selected_publications %}
+  {% include publication-note.html papers=all_publications paper_ids=page.selected_publications %}
 </section>

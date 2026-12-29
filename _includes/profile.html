@@ -11,9 +11,6 @@
   <nav class="profile__contact" aria-label="Contact and research profiles" data-email-contact>
     <ul class="profile__links">
       {% for link in profile.links %}
-        {% if link.icon == 'google-scholar' or link.icon == 'semantic-scholar' %}
-          {% unless site.data.features.scholar_enabled == true %}{% continue %}{% endunless %}
-        {% endif %}
         <li>
           {% if link.icon == 'email' %}
             <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
