@@ -1,0 +1,11 @@
+<div class="profile-identity">
+  {% if page.home %}
+    <h1 id="profile-heading" class="profile-identity__name">{{ site.data.profile.name | escape }}</h1>
+  {% else %}
+    <p class="profile-identity__name">{{ site.data.profile.name | escape }}</p>
+  {% endif %}
+  <p class="profile-identity__details">
+    <span>{{ site.data.profile.role | escape }}<span class="profile-identity__at"> at</span></span>
+    <span class="profile-identity__school">{{ site.data.profile.affiliation | escape }}</span>
+  </p>
+</div>

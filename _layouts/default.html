@@ -60,12 +60,10 @@
       </main>
     {% else %}
       <div class="site-shell">
+        {% include profile.html %}
         <main class="site-main" id="main-content" tabindex="-1">
           {{ content }}
         </main>
-        <aside class="profile-column" aria-label="Profile">
-          {% include profile.html %}
-        </aside>
       </div>
     {% endif %}
 

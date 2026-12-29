@@ -92,12 +92,7 @@
 }
 
 @media (max-width: 56.25em) {
-  .site-shell {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "main" "profile";
-    row-gap: var(--section-gap);
-  }
-  .page-home .site-shell {
+  .site-shell, .page-home .site-shell {
     /* Equal outer tracks center the portrait and name as a single unit. */
     grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 1fr);
     grid-template-areas: ". photo identity ." "contact contact contact contact" "main main main main";
@@ -105,6 +100,14 @@
     gap: 1rem 0;
   }
   .site-footer__inner { margin-left: 0; }
+}
+@media (max-width: 19em) {
+  .site-shell, .page-home .site-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "identity" "contact" "main";
+    grid-template-rows: auto auto auto 1fr;
+    gap: .75rem;
+  }
 }
 @media (max-width: 38.75em) {
   :root { --bar: 3.375rem; }

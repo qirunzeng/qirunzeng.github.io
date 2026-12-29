@@ -2,14 +2,8 @@
 layout: default
 ---
 
-<header class="home-identity">
-  <h1 id="profile-heading">{{ site.data.profile.name | escape }}</h1>
-  <p>{{ site.data.profile.role | escape }} at {{ site.data.profile.affiliation | escape }}</p>
-</header>
-
-<div class="profile-column">
-  {% include profile.html %}
-</div>
+{% include profile-identity.html %}
+{% include profile.html %}
 
 <div class="site-main">
   <div class="home-bio prose">

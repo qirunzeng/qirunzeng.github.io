@@ -11,7 +11,7 @@
     --edge: #bbb;
   }
   html { font-size: 11pt; }
-  .site-header, .profile-column, .page-home .profile-column, .section-action,
+  .site-header, .profile-column, .section-action,
   .site-footer, .publication-filter, summary {
     display: none;
   }
@@ -20,7 +20,7 @@
     width: 100%;
     margin: 0;
   }
-  .home-identity { margin-bottom: 1rem; }
+  .profile-identity { padding: 0; margin-bottom: 1rem; }
   .section-heading, h1, h2, h3 { break-after: avoid; }
   .publication, .teaching-item, .project-list tr, .news-item { break-inside: avoid; }
   .publication:has(details[open]) { break-inside: auto; }

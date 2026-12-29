@@ -121,7 +121,7 @@ Jekyll builds the entire site from local files. These references add no runtime 
 | Area | Includes or layout | Styles in `_sass/` |
 | --- | --- | --- |
 | Palette, typography, section headings, resource links | `section-heading.html`, `resource-link.html` | `_base.scss` |
-| Navigation and profile | `site-header.html`, `profile.html`, `portrait.html`, `icon.html` | `_shell.scss`, `_profile.scss` |
+| Navigation and profile | `site-header.html`, `profile.html`, `profile-identity.html`, `portrait.html`, `icon.html` | `_shell.scss`, `_profile.scss` |
 | Introduction, news, reviewing | `_layouts/home.html`, `news.html`, `service.html` | `_home.scss` |
 | Selected and full publications | `selected-publications.html`, `publication-group.html`, `publication.html`, `publication-details.html` | `_publications.scss` |
 | Projects and teaching | `project.html`, `teaching-item.html` | `_projects.scss`, `_teaching.scss` |
@@ -135,9 +135,9 @@ manifest covers the entry point and all partials. Run
 ### Reading and interaction
 
 The name and role come from `_data/profile.yml`. One portrait serves all
-screen sizes. At 56.25em and below, the homepage places the portrait and
-profile links above the introduction. Other pages move the profile below
-the main content. The teaching page groups courses by institution and
+screen sizes. At 56.25em and below, each page starts with the same centered
+portrait and name, followed by the contact links. Each subpage keeps its own
+title as the only main heading. The teaching page groups courses by institution and
 shows a shared department once when it applies to every course.
 
 The introduction and abstracts use a serif font with a 69ch line limit.

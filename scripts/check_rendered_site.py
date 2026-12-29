@@ -100,6 +100,10 @@ def check_site(root, source=None):
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"{name}: broken anchor {href}")
         if "main-content" in page.ids:
+            intro, marker, _ = texts[path].partition('class="site-main"')
+            fields = ("profile__portrait", "profile-identity__name", "profile-identity__details", "profile__links")
+            if not marker or any(intro.count(f'class="{field}"') != 1 for field in fields):
+                errors.append(f"{name}: expected the shared profile before the page content")
             if page.stylesheets != [f"/assets/css/main.css?v={versions['css']}"]:
                 errors.append(f"{name}: expected a single versioned site stylesheet")
             if page.scripts != [f"/assets/js/site.js?v={versions['js']}"]:

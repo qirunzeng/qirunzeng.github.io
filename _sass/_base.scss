@@ -65,15 +65,15 @@ body {
   overflow-wrap: anywhere;
 }
 h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
-h1, h2, h3, h4 {
+h1, h2, h3, h4, .profile-identity__name {
   color: var(--ink);
   text-wrap: balance;
 }
-h1, .section-heading h2 {
+h1, .profile-identity__name, .section-heading h2 {
   font: 700 var(--section)/1.24 var(--serif);
   letter-spacing: -.018em;
 }
-h1 { font-size: var(--display); }
+h1, .profile-identity__name { font-size: var(--display); }
 h3 {
   font: 600 var(--title)/1.4 var(--sans);
   letter-spacing: -.01em;

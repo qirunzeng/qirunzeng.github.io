@@ -12,15 +12,27 @@
   border-radius: .75rem;
   background: var(--surface);
 }
-.profile__identity {
-  margin-top: 1rem;
-  text-wrap: pretty;
-  font-size: var(--meta);
+.profile-identity {
+  grid-area: identity;
+  align-self: center;
 }
-.profile__affiliation { font-weight: 600; color: var(--ink); }
-.profile__role {
-  margin-top: .25rem;
+.profile-identity__details {
+  margin-top: .375rem;
   color: var(--muted);
+  text-wrap: balance;
+}
+/* Only the desktop sidebar uses the abbreviated identity. */
+@media not all and (max-width: 56.25em) {
+  .profile .profile-identity__name, .profile .profile-identity__at { display: none; }
+  .profile .profile-identity__details {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 1rem;
+    gap: .25rem;
+    text-wrap: pretty;
+    font-size: var(--meta);
+  }
+  .profile .profile-identity__school { font-weight: 600; color: var(--ink); }
 }
 .profile__contact { margin-top: 1rem; }
 .profile__links {
@@ -80,49 +92,47 @@
   .profile { position: static; max-height: none; overflow: visible; }
 }
 @media (max-width: 56.25em) {
-  /* On the homepage only, the portrait and links share the main grid. */
-  .page-home .profile-column, .page-home .profile { display: contents; }
-  .page-home .profile__portrait {
+  .profile-identity { padding-inline-start: clamp(1rem, 4vw, 1.5rem); }
+  .profile-identity__details { max-width: 17.5em; }
+  .profile-column, .profile { display: contents; }
+  .profile__portrait {
     grid-area: photo;
     align-self: center;
     width: clamp(4.75rem, 22vw, 7rem);
   }
-  .page-home .profile__contact {
+  .profile__contact {
     grid-area: contact;
     margin: 0;
     padding-bottom: .5rem;
     border-bottom: var(--line);
   }
-  .page-home .profile__links {
+  .profile__links {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     column-gap: .75rem;
   }
-  aside .profile {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-    border-top: var(--line);
-    padding-top: 1.5rem;
-  }
-  aside .profile__portrait { width: 4rem; }
-  aside .profile__identity, aside .profile__contact { margin: 0; }
-  aside .profile__contact { grid-column: 1/-1; }
-  aside .profile__links {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
-    column-gap: 1rem;
-  }
 }
 @media (max-width: 45em) {
-  .page-home .profile__links { max-width: 27rem; margin-inline: auto; column-gap: 0; }
-  .page-home .profile__email-status { text-align: center; }
-  .page-home .profile__links :is(a, button) {
+  .profile__links { max-width: 27rem; margin-inline: auto; column-gap: 0; }
+  .profile__email-status { text-align: center; }
+  .profile__links :is(a, button) {
     min-width: 44px;
     justify-content: center;
   }
-  .page-home .profile__links :is(a, button):hover { background: var(--tint); }
-  .page-home .profile__links span { @include visually-hidden; }
-  .page-home .brand-icon { width: 1.25rem; height: 1.25rem; }
+  .profile__links :is(a, button):hover { background: var(--tint); }
+  .profile__links span { @include visually-hidden; }
+  .profile .brand-icon { width: 1.25rem; height: 1.25rem; }
+}
+@media (max-width: 38.75em) {
+  .profile-identity__details { font-size: var(--meta); line-height: 1.45; }
+}
+@media (max-width: 19em) {
+  .profile-identity { padding: 0; justify-self: center; text-align: center; }
+  .profile__portrait { justify-self: center; }
+  .profile__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+  }
 }

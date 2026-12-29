@@ -1,32 +1,29 @@
 {% assign profile = site.data.profile %}
-<div class="profile">
-  {% include portrait.html %}
-  {% unless page.home %}
-    <div class="profile__identity">
-      <p class="profile__affiliation">{{ profile.affiliation | escape }}</p>
-      <p class="profile__role">{{ profile.role | escape }}</p>
-    </div>
-  {% endunless %}
+<div class="profile-column">
+  <div class="profile">
+    {% include portrait.html %}
+    {% unless page.home %}{% include profile-identity.html %}{% endunless %}
 
-  <nav class="profile__contact" aria-label="Contact and research profiles" data-email-contact>
-    <ul class="profile__links">
-      {% for link in profile.links %}
-        <li>
-          {% if link.icon == 'email' %}
-            <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
-              {% include icon.html name="email" %}<span>Copy email</span>
-            </button>
-            <a class="profile__email-fallback" href="mailto:{{ profile.email | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
-              {% include icon.html name="email" %}<span>{{ link.label | escape }}</span>
-            </a>
-          {% else %}
-            <a href="{{ link.url | relative_url | escape }}" title="{{ link.label | escape }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
-              {% include icon.html name=link.icon %}<span>{{ link.label | escape }}</span>
-            </a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-    <p class="profile__email-status" role="status" aria-live="polite"></p>
-  </nav>
+    <nav class="profile__contact" aria-label="Contact and research profiles" data-email-contact>
+      <ul class="profile__links">
+        {% for link in profile.links %}
+          <li>
+            {% if link.icon == 'email' %}
+              <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
+                {% include icon.html name="email" %}<span>Copy email</span>
+              </button>
+              <a class="profile__email-fallback" href="mailto:{{ profile.email | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
+                {% include icon.html name="email" %}<span>{{ link.label | escape }}</span>
+              </a>
+            {% else %}
+              <a href="{{ link.url | relative_url | escape }}" title="{{ link.label | escape }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                {% include icon.html name=link.icon %}<span>{{ link.label | escape }}</span>
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="profile__email-status" role="status" aria-live="polite"></p>
+    </nav>
+  </div>
 </div>
