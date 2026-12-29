@@ -74,7 +74,7 @@
 }
 
 /* The complete list remains readable in browsers without :has(). */
-.publication-filter, .publication-group--empty { display: none; }
+.publication-filter { display: none; }
 @media screen {
   .publication-filter:has(input) {
     display: flex;

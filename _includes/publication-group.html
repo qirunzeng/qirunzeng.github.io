@@ -1,16 +1,12 @@
-<section class="publication-group{% if include.papers == empty %} publication-group--empty{% endif %}" id="group-{{ include.id }}" aria-labelledby="{{ include.id }}-heading">
+<section class="publication-group" id="group-{{ include.id }}" aria-labelledby="{{ include.id }}-heading">
   {% include section-heading.html title=include.title id=include.id %}
-  {% if include.papers == empty %}
-    <p>No {{ include.title | downcase | escape }} yet.</p>
-  {% else %}
-    <div class="entry-list">
-      {% for paper in include.papers %}
-        {% if paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endif %}
-      {% endfor %}
-      {% for paper in include.papers %}
-        {% unless paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endunless %}
-      {% endfor %}
-    </div>
-    {% include publication-note.html papers=include.papers %}
-  {% endif %}
+  <div class="entry-list">
+    {% for paper in include.papers %}
+      {% if paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endif %}
+    {% endfor %}
+    {% for paper in include.papers %}
+      {% unless paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endunless %}
+    {% endfor %}
+  </div>
+  {% include publication-note.html papers=include.papers %}
 </section>

@@ -8,16 +8,17 @@ description: "Research publications by Qirun Zeng."
 
 {% include section-heading.html level=1 title="Publications" %}
 
+{% assign visible_groups = site.data.publications.groups | where_exp: "group", "site.data.publications[group.key].size > 0" %}
 <div class="publication-sequence">
   <fieldset class="publication-filter">
     <legend class="visually-hidden">Filter publications by type</legend>
     <label><input type="radio" name="publication-type" value="all" checked><span>All</span></label>
-    {% for group in site.data.publications.groups %}
+    {% for group in visible_groups %}
       <label><input type="radio" name="publication-type" value="{{ group.key }}"><span>{{ group.label }}</span></label>
     {% endfor %}
   </fieldset>
 
-  {% for group in site.data.publications.groups %}
+  {% for group in visible_groups %}
     {% assign papers = site.data.publications[group.key] %}
     {% include publication-group.html title=group.title id=group.key papers=papers %}
   {% endfor %}

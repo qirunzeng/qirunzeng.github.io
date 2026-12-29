@@ -95,11 +95,10 @@ the next build. Code links keep their own repository URLs, and DOI links are
 generated from the paper's `doi` identifier.
 
 Add papers directly to `conference`, `preprints` or `journal` in
-`_data/publications.yml`. The three filters and section titles read the
-`groups` list. Within each group, `pin_to_top: true` puts a paper first.
-The default view skips empty sections. A selected empty section explains
-why it has no entries. Filtering uses native radio inputs and CSS. Older
-browsers show the full list.
+`_data/publications.yml`. Filters and section titles follow the `groups`
+list. Each category appears automatically when it has at least one paper.
+Within each group, `pin_to_top: true` puts a paper first. Filtering uses
+native radio inputs and CSS. Older browsers show the full list.
 
 The two Scholar profile links are ordinary links in `_data/profile.yml`.
 Citation collection has been retired. Existing `/citations/` URLs redirect

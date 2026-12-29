@@ -164,8 +164,10 @@ def check_site(root, source=None):
             if label.startswith("Paper for ") and url not in publications_page.targets:
                 errors.append(f"Unknown project paper: {url}")
     publications = texts[root / "publications/index.html"]
-    if re.findall(r'name="publication-type" value="([^"]+)"', publications) != ["all", "conference", "preprints", "journal"]:
-        errors.append("Incomplete publication filters")
+    filters = re.findall(r'name="publication-type" value="([^"]+)"', publications)
+    groups = re.findall(r'<section [^>]*id="group-([^"]+)"', publications)
+    if filters != ["all", *groups]:
+        errors.append("Publication filters must match the displayed sections")
     for marker in ("Cited by ", "Citation list", "<dt>Citations</dt>", "h-index", "By venue"):
         if marker in publications:
             errors.append(f"Retired publication metric: {marker}")

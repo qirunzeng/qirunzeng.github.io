@@ -15,7 +15,12 @@ Dir.chdir(ContentChecks::ROOT) do
     publications.fetch("groups").each do |group|
       key = group.fetch("key")
       section = page[/<section [^>]*id="group-#{key}".*?<\/section>/m]
-      expected = publications.fetch(key).partition { |paper| paper["pin_to_top"] }.flatten.map { |paper| paper["id"] }
+      papers = publications.fetch(key)
+      if papers.empty?
+        abort "Empty publication group shown: #{key}" if section
+        next
+      end
+      expected = papers.partition { |paper| paper["pin_to_top"] }.flatten.map { |paper| paper["id"] }
       abort "Missing or misordered papers in #{key}" unless section && section.scan(/id="paper-([^"]+)"/).flatten == expected
     end
 
