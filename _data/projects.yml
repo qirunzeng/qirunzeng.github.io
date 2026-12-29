@@ -1,12 +1,13 @@
 # Project names link directly to the repository. Keep anchors stable when renaming.
 # Research code takes its repository, paper URL and venue from publications.yml.
-- title: Research Tools
+- title: Software
+  anchor: research-tools
   kind: tools
   items:
     - name: "VenueRank Lens"
       icon: /assets/images/venuerank-lens.png
       repository: https://github.com/qirunzeng/VenueRank-Lens
-      setup: install
+      setup: "#install"
       description: >-
         A browser extension for CCF, ICORE and TH-CPL rankings.
         Blind mode hides authors and venues while you read.
@@ -14,10 +15,18 @@
     - name: "OpenReview Alert"
       icon: /assets/images/openreview-alert.png
       repository: https://github.com/qirunzeng/OpenReview-Alert
-      setup: desktop-and-browser-editions
+      setup: "#desktop-and-browser-editions"
       description: >-
-        OpenReview notifications for deadlines, decisions and score changes.
-        Available for macOS, browsers and the command line.
+        Alerts for OpenReview deadlines, decisions and score changes on macOS, in browsers and via Python.
+
+    - name: "Chengheng (澄衡)"
+      anchor: chengheng
+      icon: /assets/images/chengheng.png
+      repository: https://github.com/qirunzeng/Chengheng-Releases
+      setup: /releases/latest
+      action: Download
+      description: >-
+        A Mac app for tracking portfolios, researching companies and backtesting investment strategies.
 
 - title: Research Code
   kind: code

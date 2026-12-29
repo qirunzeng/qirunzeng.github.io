@@ -151,9 +151,6 @@ def check_site(root, source=None):
     if "/projects/" not in pages[root / "index.html"].targets or not projects:
         errors.append("Projects page or homepage navigation link missing")
     else:
-        links = {link.get("href") for link in projects.resource_links}
-        if "https://github.com/qirunzeng/VenueRank-Lens" not in links:
-            errors.append("Projects page missing the VenueRank Lens repository")
         publications_page = pages[root / "publications/index.html"]
         for link in projects.resource_links:
             label = link.get("aria-label", "")

@@ -41,7 +41,7 @@ are offline and leave the working tree unchanged.
 | Name, role, affiliation, default search description, contact links | `_data/profile.yml` | Shared layout and profile component |
 | News, newest first | `_data/news.yml` | `_includes/news.html`, used on the homepage and `/news/` |
 | Papers, authors, venues and resource links | `_data/publications.yml` | `publications.html` and `_includes/publication.html` |
-| Research tools and paper repositories | `_data/projects.yml` | `projects.html` and `_includes/project.html` |
+| Software and paper repositories | `_data/projects.yml` | `projects.html` and `_includes/project.html` |
 | Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
 
 Projects lists Qirun’s own repositories with direct contributions. Collaborators’
@@ -50,10 +50,13 @@ The tabular layout takes inspiration from [Yufeng He’s project list](https://g
 Set an explicit `anchor` to keep a row’s URL stable when renaming it.
 Research code rows use `name`, `description` and `paper_id`. The repository,
 venue and paper URL come from the publication. Only tools with their own
-artwork specify a local `icon`.
-The tool icons are the original 128 px assets from
+artwork specify a local `icon`. For software, `setup` is a fragment or path
+relative to the repository. The optional `action` controls the link label.
+The extension icons are the original 128 px assets from
 [VenueRank Lens](https://github.com/qirunzeng/VenueRank-Lens/blob/main/WebExtension/icons/icon-128.png)
 and [OpenReview Alert](https://github.com/qirunzeng/OpenReview-Alert/blob/main/extension/icon128.png).
+[Chengheng](https://github.com/qirunzeng/Chengheng-Releases) uses the
+64 px PNG included in the macOS app icon.
 
 Write the homepage introduction paragraphs together in `index.md`, using
 blank lines to separate paragraphs and ordinary Markdown for links. The homepage

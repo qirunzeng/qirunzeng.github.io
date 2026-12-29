@@ -19,6 +19,20 @@ Dir.chdir(ContentChecks::ROOT) do
       abort "Missing or misordered papers in #{key}" unless section && section.scan(/id="paper-([^"]+)"/).flatten == expected
     end
 
+    projects = File.read(File.join(destination, "projects/index.html"))
+    site.data.fetch("projects").each do |group|
+      next unless group["kind"] == "tools"
+
+      group.fetch("items").each do |item|
+        repo = item.fetch("repository")
+        [repo, repo + item.fetch("setup")].each do |url|
+          abort "Missing project link: #{url}" unless projects.include?(%Q(href="#{url}"))
+        end
+        icon = item["icon"]
+        abort "Missing project icon: #{icon}" if icon && !projects.include?(%Q(src="#{icon}"))
+      end
+    end
+
     abort "Rendered site checks failed" unless system("python3", "scripts/check_rendered_site.py", destination)
   end
 end

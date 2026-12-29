@@ -3,16 +3,17 @@ layout: default
 title: "Projects"
 nav: "Projects"
 permalink: /projects/
-description: "Qirun Zeng’s tools for reading papers and tracking OpenReview decisions, with research code for stochastic bandits and influence maximization."
+description: "VenueRank Lens, OpenReview Alert and Chengheng by Qirun Zeng, with research code for bandits and influence maximization."
 ---
 
 {% include section-heading.html level=1 title="Projects" %}
 
 {% assign papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
 {% for group in site.data.projects %}
-  {% assign heading = group.title | slugify | append: "-heading" %}
+  {% assign group_id = group.anchor | default: group.title | slugify %}
+  {% assign heading = group_id | append: "-heading" %}
   <section class="page-section projects" aria-labelledby="{{ heading }}">
-    {% include section-heading.html title=group.title %}
+    {% include section-heading.html title=group.title id=group_id %}
     <table class="project-list" aria-labelledby="{{ heading }}">
       <thead>
         <tr>

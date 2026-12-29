@@ -24,7 +24,8 @@
     {% if item.paper_id %}
       <a href="{{ paper.url | relative_url | escape }}" aria-label="Paper for {{ item.name | escape }}, {{ label | escape }}" title="{{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">{{ label | escape }}</a>
     {% elsif item.setup %}
-      <a href="{{ repository | escape }}#{{ item.setup | escape }}" aria-label="Install guide for {{ item.name | escape }}" target="_blank" rel="noopener noreferrer">Install guide</a>
+      {% assign action = item.action | default: "Install guide" %}
+      <a href="{{ repository | append: item.setup | escape }}" aria-label="{{ action | escape }} for {{ item.name | escape }}" target="_blank" rel="noopener noreferrer">{{ action | escape }}</a>
     {% endif %}
   </td>
 </tr>
