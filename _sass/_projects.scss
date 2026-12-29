@@ -26,7 +26,8 @@
   width: 8rem;
 }
 .project__repo {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: flex-start;
   gap: .5rem;
   color: var(--accent);
@@ -50,7 +51,7 @@
   .project-list tbody tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
+    align-items: start;
     gap: .375rem 1rem;
     padding-block: var(--row-gap);
   }

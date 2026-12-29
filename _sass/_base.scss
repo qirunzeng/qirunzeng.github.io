@@ -55,7 +55,7 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar) + 1rem);
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
 }
 body {
   margin: 0;

@@ -116,7 +116,8 @@
   }
 }
 @media (max-width: 45em) {
-  .page-home .profile__links { max-width: 27rem; column-gap: 0; }
+  .page-home .profile__links { max-width: 27rem; margin-inline: auto; column-gap: 0; }
+  .page-home .profile__email-status { text-align: center; }
   .page-home .profile__links :is(a, button) {
     min-width: 44px;
     justify-content: center;

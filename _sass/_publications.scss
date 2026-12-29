@@ -80,7 +80,7 @@
     display: flex;
     flex-wrap: wrap;
     min-width: 0;
-    gap: 0 clamp(.5rem, 2vw, 1.25rem);
+    gap: 0 clamp(.25rem, 1vw, .625rem);
     margin: -.75rem 0 1.5rem;
     padding: 0;
     border: none;
@@ -92,6 +92,7 @@
     place-items: center;
     min-width: 44px;
     min-height: 44px;
+    padding-inline: .5rem;
     border-bottom: 2px solid transparent;
     color: var(--muted);
     font-size: var(--meta);

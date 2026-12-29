@@ -98,10 +98,11 @@
     row-gap: var(--section-gap);
   }
   .page-home .site-shell {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "photo identity" "contact contact" "main main";
+    /* Equal outer tracks center the portrait and name as a single unit. */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content) minmax(0, 1fr);
+    grid-template-areas: ". photo identity ." "contact contact contact contact" "main main main main";
     grid-template-rows: auto auto 1fr;
-    gap: 1rem clamp(1rem, 4vw, 1.5rem);
+    gap: 1rem 0;
   }
   .site-footer__inner { margin-left: 0; }
 }

@@ -20,6 +20,6 @@ service:
 
 I study how feedback shapes what bandit algorithms learn. My advisor is [Prof. Jinhang Zuo](https://jhzuo.github.io).
 
-I earned my bachelor's degree from the **School of the Gifted Young (SGY)** at the **University of Science and Technology of China (USTC)** in 2025. My undergraduate advisor is [Prof. Xue Chen](http://staff.ustc.edu.cn/~xuechen1989/).
+I earned my bachelor's degree from the School of the Gifted Young (**SGY**) at the University of Science and Technology of China (**USTC**) in 2025. My undergraduate advisor is [Prof. Xue Chen](http://staff.ustc.edu.cn/~xuechen1989/).
 
 Previously, I worked as a research assistant with [Prof. Sibo Wang](https://www1.se.cuhk.edu.hk/~swang/) at the Chinese University of Hong Kong in 2024.

@@ -11,7 +11,7 @@
   <section class="page-section home-news" aria-labelledby="news-heading">
     {% include section-heading.html title="Recent News" id="news" action="All updates" url="/news/" %}
 {% else %}
-  <section class="page-section page-section--first" aria-labelledby="news-heading">
+  <section class="page-section news-archive" aria-labelledby="news-heading">
     {% include section-heading.html level=1 title="News" %}
 {% endif %}
   {% assign news_groups = news_items | group_by: "date" %}
