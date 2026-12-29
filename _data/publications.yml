@@ -2,7 +2,7 @@
 # references such as [link text][paper:werewolf] share that URL.
 groups:
   - key: conference
-    label: Conf
+    label: Conference
     title: Conference Proceedings
   - key: preprints
     label: Preprint
