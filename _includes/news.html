@@ -7,25 +7,24 @@
 {% endif %}{% endfor %}
 {% endcapture %}
 {% if include.variant == "compact" %}
-  {% assign news_limit = 3 %}
+  {% assign news_items = news_items | slice: 0, 3 %}
   <section class="page-section home-news" aria-labelledby="news-heading">
-    {% include section-heading.html title="Recent News" id="news" %}
+    {% include section-heading.html title="Recent News" id="news" action="All updates" url="/news/" %}
 {% else %}
-  {% assign news_limit = news_items.size %}
   <section class="page-section page-section--first" aria-labelledby="news-heading">
     {% include section-heading.html level=1 title="News" %}
 {% endif %}
-    <ol class="news-list">
-      {% for item in news_items limit:news_limit %}
-        {% assign news_text = item.text %}
-        {% if include.variant == "compact" %}{% assign news_text = item.home_text | default: item.text %}{% endif %}
-        <li class="news-item">
-          <time class="news-item__date">{{ item.date }}</time>
-          <div class="news-item__body">{{ news_text | append: news_paper_references | markdownify }}</div>
-        </li>
-      {% endfor %}
-    </ol>
-    {% if include.variant == "compact" %}
-      <p class="section-action"><a href="{{ '/news/' | relative_url }}">All updates <span aria-hidden="true">→</span></a></p>
-    {% endif %}
-  </section>
+  {% assign news_groups = news_items | group_by: "date" %}
+  {% for group in news_groups %}
+    <div class="news-group">
+      <time class="news-date" datetime="{{ group.name | escape }}">{{ group.name | escape }}</time>
+      <ul class="news-list">
+        {% for item in group.items %}
+          {% assign news_text = item.text %}
+          {% if include.variant == "compact" %}{% assign news_text = item.home_text | default: item.text %}{% endif %}
+          <li class="news-item">{{ news_text | append: news_paper_references | markdownify }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</section>

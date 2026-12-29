@@ -1,0 +1,13 @@
+{% if include.papers and include.papers != empty %}
+  <section class="publication-group" aria-labelledby="{{ include.id }}-heading">
+    {% include section-heading.html title=include.title id=include.id %}
+    <div class="entry-list">
+      {% for paper in include.papers %}
+        {% if paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endif %}
+      {% endfor %}
+      {% for paper in include.papers %}
+        {% unless paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

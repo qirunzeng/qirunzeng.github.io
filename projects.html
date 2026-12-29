@@ -13,44 +13,9 @@ description: "Qirun Zeng’s tools for reading papers and tracking OpenReview de
   {% for group in site.data.projects %}
     <section class="page-section" aria-labelledby="{{ group.title | slugify }}-heading">
       {% include section-heading.html level=2 title=group.title %}
-      <div class="projects projects--{{ group.kind }}">
+      <div class="projects projects--{{ group.kind }}{% if group.kind == "code" %} entry-list{% endif %}">
         {% for project in group.items %}
-          {% assign repository = project.repository %}
-          {% assign meta = project.platform %}
-          {% if project.paper_id %}
-            {% assign paper = papers | where: "id", project.paper_id | first %}
-            {% assign code = paper.links | where: "label", "Code" | first %}
-            {% assign venue = paper.links | where: "paper", true | first %}
-            {% assign repository = code.url %}
-            {% assign meta = venue.label | replace: "'", " " %}
-            {% if meta == "arXiv" %}
-              {% assign year = paper.publication_date_iso | slice: 0, 4 %}
-              {% assign meta = meta | append: " " | append: year %}
-            {% endif %}
-          {% endif %}
-          <article class="project" id="{{ project.anchor | default: project.name | slugify }}">
-            {% include project-icon.html project=project %}
-            <header class="project__heading">
-              <h3>{{ project.name | escape }}</h3>
-              <span>{{ meta | escape }}</span>
-            </header>
-            <p class="project__summary">{{ project.description | escape }}</p>
-            <div class="project__links">
-              <a class="tag" href="{{ repository | escape }}" title="{{ repository | remove: 'https://github.com/' | escape }}" aria-label="GitHub repository for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
-                {% include icon.html name="github" %}GitHub
-              </a>
-              {% if project.paper_id %}
-                <a class="tag" href="{{ paper.url | escape }}" aria-label="Paper for {% unless paper.title contains project.name %}{{ project.name | escape }} — {% endunless %}{{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/>
-                  </svg>
-                  Paper
-                </a>
-              {% elsif project.setup %}
-                <a class="tag" href="{{ repository | escape }}#{{ project.setup | escape }}" aria-label="{{ project.guide | escape }} for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">{{ project.guide | escape }}</a>
-              {% endif %}
-            </div>
-          </article>
+          {% include project.html project=project papers=papers %}
         {% endfor %}
       </div>
     </section>

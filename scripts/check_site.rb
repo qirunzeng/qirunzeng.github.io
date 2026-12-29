@@ -4,6 +4,7 @@ require "tmpdir"
 require_relative "check_content"
 
 ContentChecks.check
+abort 'Asset validation failed' unless system('python3', File.join(ContentChecks::ROOT, 'scripts/update_assets.py'), '--check')
 abort 'Combined citation validation failed' unless system('python3', File.join(ContentChecks::ROOT, 'scripts/update_citation_union.py'), '--check-only')
 root = ContentChecks::ROOT
 Dir.chdir(root) do

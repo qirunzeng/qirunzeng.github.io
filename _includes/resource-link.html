@@ -1,0 +1,5 @@
+{%- if include.url -%}
+  <a class="tag"{% if include.venue %} data-venue{% endif %} href="{{ include.url | relative_url | escape }}" aria-label="{{ include.name | default: include.label | escape }} for {{ include.context | escape }}"{% if include.hint %} title="{{ include.hint | escape }}"{% endif %}{% if include.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ include.label | escape }}</a>
+{%- else -%}
+  <span class="tag">{{ include.label | escape }}</span>
+{%- endif -%}

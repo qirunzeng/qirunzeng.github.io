@@ -1,0 +1,247 @@
+/* One palette for the reading surface, controls and publication lists. */
+:root {
+  color-scheme: light;
+  --canvas: #fdfdfb;
+  --surface: #f5f7f6;
+  --ink: #192b32;
+  --body: #303f45;
+  --muted: #54656d;
+  --accent: #116172;
+  --strong: #073e4f;
+  --tint: #e9f2f2;
+  --rule: #dae2e1;
+  --edge: #c1cece;
+  --selection: #d6e9e9;
+
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --display: clamp(2rem, 1.65rem + 1vw, 2.5rem);
+  --section: clamp(1.375rem, 1.2rem + .5vw, 1.625rem);
+  --title: 1.0625rem;
+  --copy: 1.125rem;
+  --meta: .875rem;
+  --small: .8125rem;
+  --measure: 69ch;
+  --radius: .375rem;
+  --line: 1px solid var(--rule);
+  --section-gap: clamp(2rem, 4vw, 2.75rem);
+  --row-gap: 1rem;
+
+  --width: 66rem;
+  --rail: 12.5rem;
+  --gap: clamp(2rem, 5vw, 4rem);
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --bar: 3.75rem;
+  --top: clamp(1.5rem, 3.6vw, 3rem);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #171c20;
+  --surface: #20282c;
+  --ink: #f1f4f2;
+  --body: #d7dfdf;
+  --muted: #aabac0;
+  --accent: #88cdd5;
+  --strong: #c3f1f2;
+  --tint: #213a40;
+  --rule: #343f44;
+  --edge: #475b63;
+  --selection: #31535a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 1rem);
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font: 400 1rem/1.58 var(--sans);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
+h1, h2, h3, h4 {
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1, .section-heading h2 {
+  font: 700 var(--section)/1.24 var(--serif);
+  letter-spacing: -.018em;
+}
+h1 { font-size: var(--display); }
+h3, .citation-records h2 {
+  font: 600 var(--title)/1.4 var(--sans);
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+p, li { text-wrap: pretty; }
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  text-underline-offset: .18em;
+}
+a strong { color: inherit; }
+a:hover {
+  color: var(--strong);
+  text-decoration-color: currentColor;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+button, summary { cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection { background: var(--selection); color: var(--ink); }
+[hidden] { display: none !important; }
+main:focus { outline: none; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(-160%);
+  padding: .5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.skip-link:focus { transform: none; }
+
+/* Consistent reading width for authored prose and expanded abstracts. */
+.prose, .publication__abstract {
+  max-width: var(--measure);
+  font: var(--copy)/1.62 var(--serif);
+}
+.prose > * + *, .publication__abstract p + p { margin-top: .78em; }
+.prose strong { font-weight: 700; }
+.page-section + .page-section, .home-bio + .page-section {
+  margin-top: var(--section-gap);
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: 1rem;
+}
+.section-heading:has(h1) { margin-bottom: 1.5rem; }
+.section-action, .citation-back, .citation-pagination {
+  font-size: var(--meta);
+  font-weight: 500;
+}
+.section-action {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .375rem;
+  text-decoration: none;
+}
+.section-action:hover { text-decoration: underline; }
+.error-page p { margin-top: 1rem; }
+
+.entry-list > * + * {
+  border-top: var(--line);
+  margin-top: var(--row-gap);
+  padding-top: var(--row-gap);
+}
+.news-date, .service-list dt, .teaching-item__term {
+  color: var(--muted);
+  font-size: var(--meta);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--accent);
+  font-size: var(--meta);
+  font-weight: 500;
+  padding-block: .25rem;
+}
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+/* The same compact resource links are used by papers, projects and courses. */
+.tag {
+  display: inline-flex;
+  min-height: 28px;
+  min-width: min(44px, 100%);
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: .125rem .5625rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font: 500 .75rem/1.4 var(--sans);
+  text-decoration: none;
+}
+.tag[data-venue] {
+  font-variant-numeric: tabular-nums;
+  border-color: transparent;
+  background: var(--tint);
+}
+.tag:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--strong);
+}
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+@media (any-pointer: coarse) {
+  summary {
+    padding-block: .7rem;
+    min-height: 44px;
+  }
+  /* Add reach on touch screens without scaling up the visible tag. */
+  a.tag { position: relative; margin-block: 8px; }
+  a.tag::after { content: ""; position: absolute; inset: -9px -1px; }
+  .section-action, .citation-back a, .citation-pagination a {
+    display: inline-block;
+    padding-block: .75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (prefers-contrast: more) {
+  :root, :root[data-theme="dark"] {
+    --body: var(--ink);
+    --muted: var(--ink);
+    --accent: var(--strong);
+    --rule: var(--ink);
+    --edge: var(--ink);
+  }
+  a { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .tag[data-venue] { border-color: var(--ink); }
+}

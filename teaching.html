@@ -9,9 +9,17 @@ description: "Teaching assistant experience and selected course materials for Qi
 <section class="page-section page-section--first">
   {% include section-heading.html level=1 title="Teaching" %}
 
-  <div class="teaching-list">
-    {% for item in site.data.teaching %}
-      {% include teaching-item.html item=item %}
-    {% endfor %}
-  </div>
+  {% assign schools = site.data.teaching | group_by: "institution" %}
+  {% for school in schools %}
+    {% assign units = school.items | map: "unit" | uniq %}
+    <section class="page-section teaching-group" aria-labelledby="{{ school.name | slugify }}-heading">
+      {% include section-heading.html title=school.name %}
+      {% if units.size == 1 %}<p class="teaching-unit">{{ units.first | escape }}</p>{% endif %}
+      <div class="teaching-list entry-list">
+        {% for item in school.items %}
+          {% include teaching-item.html item=item unit_count=units.size %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
 </section>

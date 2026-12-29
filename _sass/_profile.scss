@@ -1,0 +1,133 @@
+.profile {
+  position: sticky;
+  top: calc(var(--bar) + var(--top));
+  max-height: calc(100vh - var(--bar) - var(--top) - 1rem);
+  max-height: calc(100dvh - var(--bar) - var(--top) - 1rem);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.profile__portrait {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.profile__identity {
+  margin-top: 1rem;
+  text-wrap: pretty;
+  font-size: var(--meta);
+}
+.profile__affiliation { font-weight: 600; color: var(--ink); }
+.profile__role {
+  margin-top: .25rem;
+  color: var(--muted);
+}
+.profile__contact { margin-top: 1rem; }
+.profile__links {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  font-size: var(--meta);
+}
+.profile__links a, .profile__links button {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  width: fit-content;
+  min-height: 2.25rem;
+  max-width: 100%;
+  text-align: start;
+  color: var(--body);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+.profile__links :is(a, button):hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.profile__links :focus-visible { outline-offset: -1px; }
+.profile__email--ready .profile__email-fallback { display: none; }
+.profile__email-status {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.profile__email-status:not(:empty) { margin-top: .5rem; }
+.brand-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.brand-icon--email { color: var(--accent); }
+.brand-icon--google-scholar { color: #326fc4; }
+.brand-icon--semantic-scholar { color: #1857b6; }
+.brand-icon--arxiv { color: #ab3232; }
+.brand-icon--orcid { color: #638225; }
+.brand-icon--github { color: var(--ink); }
+[data-theme="dark"] {
+  .brand-icon--google-scholar { color: #81aeff; }
+  .brand-icon--semantic-scholar { color: #92b4f1; }
+  .brand-icon--arxiv { color: #ee9292; }
+  .brand-icon--orcid { color: #b2d75d; }
+}
+@media (prefers-contrast: more) {
+  .profile .brand-icon { color: var(--ink); }
+}
+
+@media (any-pointer: coarse), (max-width: 56.25em) {
+  .profile__links :is(a, button) { min-height: 44px; }
+}
+@media (max-height: 39em), (max-width: 56.25em) {
+  .profile { position: static; max-height: none; overflow: visible; }
+}
+@media (max-width: 56.25em) {
+  /* On the homepage only, the portrait and links share the main grid. */
+  .page-home .profile-column, .page-home .profile { display: contents; }
+  .page-home .profile__portrait {
+    grid-area: photo;
+    align-self: center;
+    width: clamp(4.75rem, 22vw, 7rem);
+  }
+  .page-home .profile__contact {
+    grid-area: contact;
+    margin: 0;
+    padding-bottom: .5rem;
+    border-bottom: var(--line);
+  }
+  .page-home .profile__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: .75rem;
+  }
+  aside .profile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    border-top: var(--line);
+    padding-top: 1.5rem;
+  }
+  aside .profile__portrait { width: 4rem; }
+  aside .profile__identity, aside .profile__contact { margin: 0; }
+  aside .profile__contact { grid-column: 1/-1; }
+  aside .profile__links {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+    column-gap: 1rem;
+  }
+}
+@media (max-width: 45em) {
+  .page-home .profile__links { max-width: 27rem; column-gap: 0; }
+  .page-home .profile__links :is(a, button) {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .page-home .profile__links :is(a, button):hover { background: var(--tint); }
+  .page-home .profile__links span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .page-home .brand-icon { width: 1.25rem; height: 1.25rem; }
+}

@@ -15,10 +15,7 @@ class NewsContentTests(unittest.TestCase):
     def check_news(self, news):
         with tempfile.TemporaryDirectory() as directory:
             fixture = Path(directory)
-            for relative in (
-                "_data/publications.yml", "_data/features.json", "_data/assets.json",
-                "assets/css/main.css", "assets/js/site.js",
-            ):
+            for relative in ("_data/publications.yml", "_data/features.json"):
                 target = fixture / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)

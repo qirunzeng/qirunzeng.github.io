@@ -1,7 +1,6 @@
 # Validate repository data before templates can silently drop invalid references.
 require "yaml"
 require "json"
-require "digest"
 require_relative "sync_publications"
 
 module ContentChecks
@@ -44,13 +43,8 @@ module ContentChecks
     end
     features = JSON.parse(File.read(File.join(root, "_data/features.json")))
     errors << "scholar_enabled must be a JSON boolean" unless [true, false].include?(features["scholar_enabled"])
-    versions = JSON.parse(File.read(File.join(root, "_data/assets.json")))
-    { "css" => "assets/css/main.css", "js" => "assets/js/site.js" }.each do |key, path|
-      expected = Digest::SHA256.file(File.join(root, path)).hexdigest[0, 16]
-      errors << "Stale asset version for #{path}; run python3 scripts/update_assets.py" unless versions[key] == expected
-    end
     abort(errors.join("\n")) unless errors.empty?
-    puts "Content checks passed: #{papers.length} papers and all references/assets validated."
+    puts "Content checks passed: #{papers.length} papers and all references validated."
   end
 end
 

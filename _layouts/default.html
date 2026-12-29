@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#fdfdfb">
     {% capture page_title %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
     {% assign page_description = page.description | default: site.data.profile.description | strip_html | normalize_whitespace %}
     <title>{{ page_title | escape }}</title>
@@ -52,36 +52,22 @@
   <body{% if page.home %} class="page-home"{% endif %}>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home"{% if page.home %} aria-current="page"{% endif %}>
-          <span class="site-brand__mark" aria-hidden="true">QZ</span>
-          <span>{{ site.title }}</span>
-        </a>
+    {% include site-header.html %}
 
-        {% assign active_nav = page.nav %}
-        {% if page.url contains '/citations/' %}{% assign active_nav = 'Publications' %}{% endif %}
-        <nav class="site-nav" aria-label="Primary navigation">
-          {% for item in site.navigation %}
-            <a href="{{ item.url | relative_url }}"{% if active_nav == item.title %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a>
-          {% endfor %}
-          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
-            <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 13a8.5 8.5 0 0 1-9.5-9.5A8.5 8.5 0 1 0 20.5 13Z"/></svg>
-            <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          </button>
-        </nav>
-      </div>
-    </header>
-
-    <div class="site-shell">
-      <main class="site-main" id="main-content" tabindex="-1">
+    {% if page.home %}
+      <main class="site-shell" id="main-content" tabindex="-1">
         {{ content }}
       </main>
-
-      <aside class="profile-column" aria-label="Profile">
-        {% include profile.html %}
-      </aside>
-    </div>
+    {% else %}
+      <div class="site-shell">
+        <main class="site-main" id="main-content" tabindex="-1">
+          {{ content }}
+        </main>
+        <aside class="profile-column" aria-label="Profile">
+          {% include profile.html %}
+        </aside>
+      </div>
+    {% endif %}
 
     <footer class="site-footer">
       <div class="site-footer__inner">

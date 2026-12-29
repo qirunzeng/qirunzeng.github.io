@@ -4,6 +4,9 @@ baseurl: ""
 lang: "en"
 timezone: "Asia/Hong_Kong"
 
+sass:
+  style: compressed
+
 markdown: kramdown
 permalink: pretty
 

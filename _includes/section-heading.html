@@ -1,8 +1,11 @@
 {% assign heading_id = include.id | default: include.title | slugify | append: '-heading' %}
 <header class="section-heading">
   {% if include.level == 1 %}
-    <h1 id="{{ heading_id }}">{{ include.title }}</h1>
+    <h1 id="{{ heading_id }}">{{ include.title | escape }}</h1>
   {% else %}
-    <h2 id="{{ heading_id }}">{{ include.title }}</h2>
+    <h2 id="{{ heading_id }}">{{ include.title | escape }}</h2>
+  {% endif %}
+  {% if include.url and include.action %}
+    <a class="section-action" href="{{ include.url | relative_url }}"{% if include.action_label %} aria-label="{{ include.action_label | escape }}"{% endif %}>{{ include.action | escape }} <span aria-hidden="true">→</span></a>
   {% endif %}
 </header>

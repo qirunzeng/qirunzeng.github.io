@@ -1,0 +1,74 @@
+.projects--tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon heading" "summary summary" "links links";
+  align-items: center;
+  gap: .75rem;
+}
+.projects--tools .project {
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1rem, 2vw, 1.25rem);
+  border: var(--line);
+  border-radius: .875rem;
+  background: var(--surface);
+}
+.project__icon {
+  grid-area: icon;
+  width: 3rem;
+  height: 3rem;
+}
+.project__heading { grid-area: heading; }
+.project__heading span {
+  color: var(--muted);
+  font-size: var(--meta);
+}
+.project__summary {
+  grid-area: summary;
+  align-self: start;
+  max-width: var(--measure);
+}
+.project__links { grid-area: links; }
+.projects--code {
+  container-type: inline-size;
+}
+.projects--code .project {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .5rem .875rem;
+}
+.projects--code .project__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  align-self: start;
+  margin-top: .125rem;
+}
+span.project__icon {
+  display: grid;
+  place-items: center;
+  border-radius: 25%;
+  background: var(--tint);
+  color: var(--accent);
+}
+.project__icon svg { width: 56%; height: 56%; }
+@container (min-width: 31rem) {
+  .projects--code .project {
+    grid-template-areas: "icon heading" "icon summary" "icon links";
+  }
+}
+@container (min-width: 43rem) {
+  .projects--code .project {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon heading links" "icon summary links";
+    column-gap: 1.25rem;
+  }
+  .projects--code .project__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .875rem;
+  }
+}

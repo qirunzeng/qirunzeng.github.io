@@ -17,6 +17,8 @@ class Page(HTMLParser):
         self.ids = []
         self.targets = []
         self.references = []
+        self.stylesheets = []
+        self.scripts = []
         self.meta = {}
         self.h1_count = 0
         self.schemas = []
@@ -36,6 +38,10 @@ class Page(HTMLParser):
             self.references.extend(attrs.get(key, "").split())
         if tag in ("a", "link") and attrs.get("href"):
             self.targets.append(attrs["href"])
+        if tag == "link" and "stylesheet" in attrs.get("rel", "").split():
+            self.stylesheets.append(attrs.get("href"))
+        if tag == "script" and attrs.get("src"):
+            self.scripts.append(attrs["src"])
         if tag == "a" and attrs.get("href", "").startswith("mailto:"):
             self.email_links.append(attrs)
         if tag == "main":
@@ -71,6 +77,7 @@ def check_site(root, scholar, source=None):
     source = source or Path(__file__).resolve().parents[1]
     texts = {path: path.read_text(encoding="utf-8") for path in root.rglob("*.html")}
     pages = {path: Page(text) for path, text in texts.items()}
+    versions = json.loads((source / "_data/assets.json").read_text())
     errors = []
     for path, page in pages.items():
         name = str(path.relative_to(root))
@@ -93,6 +100,10 @@ def check_site(root, scholar, source=None):
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"{name}: broken anchor {href}")
         if "main-content" in page.ids:
+            if page.stylesheets != [f"/assets/css/main.css?v={versions['css']}"]:
+                errors.append(f"{name}: expected a single versioned site stylesheet")
+            if page.scripts != [f"/assets/js/site.js?v={versions['js']}"]:
+                errors.append(f"{name}: expected a single versioned site script")
             if "[paper:" in texts[path]:
                 errors.append(f"{name}: unresolved paper reference")
             for image, _ in page.images:
@@ -113,9 +124,12 @@ def check_site(root, scholar, source=None):
                 errors.append(f"{name}: missing Person JSON-LD")
             else:
                 portrait = urlsplit(page.schemas[0].get("image", "")).path
-                if not portrait or not any(urlsplit(img.get("src", "")).path == portrait and img.get("alt")
-                           and (name != "index.html" or in_main) for img, in_main in page.images):
-                    errors.append(f"{name}: missing labelled portrait in profile or homepage intro")
+                photos = [(img, in_main) for img, in_main in page.images
+                          if urlsplit(img.get("src", "")).path == portrait]
+                if not portrait or len(photos) != 1 or not photos[0][0].get("alt"):
+                    errors.append(f"{name}: expected one labelled portrait shared by all screen sizes")
+                elif name == "index.html" and not photos[0][1]:
+                    errors.append("Homepage portrait missing from the introduction")
                 email_url = page.schemas[0].get("email", "")
                 email = email_url.removeprefix("mailto:")
                 if not any(link['href'] == email_url and email in link.get('title', '')

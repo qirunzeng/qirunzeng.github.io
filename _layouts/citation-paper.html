@@ -10,7 +10,7 @@ layout: default
     <h2>{{ configured_paper.title | escape }}</h2>
     {% if site.data.features.scholar_enabled == true %}
       {% if paper %}
-      <p class="citation-note">{{ paper.count }} combined · Google Scholar {{ paper.google_count }} · Semantic Scholar {{ paper.semantic_count }}</p>
+      {% include citation-counts.html paper=paper %}
       {% include combined-citation-source.html %}
       {% if paper.count > 0 %}
         <ol>

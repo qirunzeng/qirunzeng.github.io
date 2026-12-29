@@ -2,7 +2,7 @@
 
 A small, independent academic website built with Jekyll and hosted on GitHub Pages.
 
-The site uses no external theme, UI framework, icon library, web font, analytics script, or JavaScript dependency. Its layouts, components, native CSS, and visual system are maintained directly in this repository. The Ruby dependencies are limited to the static-site build and local preview.
+The site uses no external theme, UI framework, icon library, web font, analytics script, or JavaScript dependency. Its layouts, components, and styles are maintained directly in this repository. The Ruby dependencies are limited to the static-site build and local preview.
 
 ## Local preview
 
@@ -14,10 +14,10 @@ bash scripts/preview.sh
 Then open `http://127.0.0.1:4000`.
 
 The preview command updates CSS/JS content versions before starting Jekyll.
-After editing CSS or JS during a preview session, run
+After editing SCSS or JS during a preview session, run
 `python3 scripts/update_assets.py` again so the browser requests the new version.
-Commit `_data/assets.json` alongside asset changes. The content check rejects a
-stale manifest; ordinary content or metrics updates keep the asset URLs stable.
+Commit `_data/assets.json` alongside asset changes. The site check rejects a
+stale manifest. Content and metrics updates keep these asset URLs stable.
 
 ## Verification
 
@@ -43,11 +43,11 @@ snapshot conflicts.
 | Edit | Source | Rendered by |
 | --- | --- | --- |
 | Homepage introduction | `index.md`, ordinary Markdown below the front matter | `_layouts/home.html` |
-| Selected paper IDs/order and Service | `index.md`, front matter | `_layouts/home.html` |
+| Selected paper IDs/order and Service | `index.md`, front matter | `_includes/selected-publications.html` and `_includes/service.html` |
 | Name, role, affiliation, default search description, contact links | `_data/profile.yml` | Shared layout and profile component |
 | News, newest first | `_data/news.yml` | `_includes/news.html`, used on the homepage and `/news/` |
 | Papers, authors, venues and resource links | `_data/publications.yml` | `publications.html` and `_includes/publication.html` |
-| Research tools and paper repositories | `_data/projects.yml` | `projects.html` and `_includes/project-icon.html` |
+| Research tools and paper repositories | `_data/projects.yml` | `_includes/project.html` and `_includes/project-icon.html` |
 | Courses and teaching materials | `_data/teaching.yml` | `teaching.html` and `_includes/teaching-item.html` |
 
 Projects showcases Qirun’s own repositories with direct contributions.
@@ -63,12 +63,12 @@ Write the homepage introduction paragraphs together in `index.md`, using
 blank lines to separate paragraphs and ordinary Markdown for links. The homepage
 renders that body once, without combining research/advisor fields.
 The `selected_publications` list above it contains publication IDs from
-`_data/publications.yml`; list order controls homepage order. Service entries
+`_data/publications.yml`. List order controls homepage order. Service entries
 live beside that list because they belong to the homepage.
 
 The rendering chain is `index.md` → `_layouts/home.html` →
-`_layouts/default.html`. The homepage layout defines section order and markup;
-the default layout defines the shared header, sidebar, metadata and footer.
+`_layouts/default.html`. The homepage layout orders the sections.
+The default layout defines the shared header, profile, metadata and footer.
 `publications.html`, `teaching.html`, and `news.html` are the corresponding
 page entry points. `_includes/` contains reusable rendering components.
 Page-specific descriptions override the default description in `profile.yml`.
@@ -87,7 +87,8 @@ instead of storing another URL:
       paper: true
 ```
 
-In News `text`, use Markdown references such as
+The homepage shows the latest three news items. Use optional `home_text` for a
+short version. The archive always uses `text`. Both fields support references such as
 `[WEREWOLF][paper:werewolf]` or
 `[**Full paper title**][paper:werewolf]`. The News template resolves these references from publication IDs.
 Changing the paper's `url` updates its title, paper badges, and News links on
@@ -212,96 +213,47 @@ publication list.
 
 ## Design and performance
 
-The site follows Apple HIG principles of hierarchy, alignment, consistent
-spacing, and progressive disclosure. Theme tokens reference Chengheng's
-`AppTheme.qml`: white surfaces and #236782 accents in light mode, charcoal
-#1e1e1e surfaces and #86b9cf accents in dark mode, with shared neutral borders,
-6px control radii and 8px portrait/brand radii. Navigation uses a muted selected
-background and profile links use compact hover rows. The profile uses a 160px
-portrait, a two-line affiliation/role block, and Contact / Research & Project
-groups. Icons share a 20px alignment column and 16px artwork; rows are 36px
-on desktop and at least 44px on touch screens. At 56.25em and below the groups
-follow the main content in reading order. Links wrap into columns as space allows.
-The homepage moves the portrait beside the name and role, using the same
-`_includes/portrait.html` and image as the desktop sidebar. Other narrow pages
-show a small portrait with the affiliation above the contact links.
-The site uses system fonts, native HTML disclosures,
-local SVG icons, and no external fonts, frameworks, or runtime dependencies.
-Light and dark themes share semantic color tokens, visible keyboard focus,
-increased contrast and reduced-motion support. The theme follows the system
-until someone overrides it. Switching back to the current system appearance
-clears the override. The header is a solid surface, without glass,
-card shadows, or entrance animations.
+The layout borrows the data-driven publication lists of
+[Minimal Light](https://github.com/yaoyao-liu/minimal-light/blob/master/_includes/publications.md),
+the narrow reading column of Typora’s
+[Newsprint](https://github.com/typora/typora-default-themes/blob/master/themes/newsprint.css),
+and the separation of primary and secondary information in
+[Oh My Zsh Refined](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/refined.zsh-theme).
+Jekyll builds the entire site from local files. These references add no runtime dependencies.
 
-The homepage order is introduction, Selected Publications, Recent News,
-and Service. The introduction paragraphs are authored together
-in `index.md`, followed by the sections rendered by the homepage layout.
-The three selected paper IDs and their order live in `index.md`.
-No one-line paper summaries or repeated Publications/Email buttons are shown.
-Teaching remains a separate page.
+### Editing the layout
 
-News entries use required `text` for the full archive and optional `home_text`
-for the latest three homepage updates. Both views read `_data/news.yml`.
-A missing or empty `home_text` falls back to `text`. Both support `[label][paper:publication-id]` references and
-are validated by the content check. The archive always retains complete news.
-Service groups reviewer work under Conference Reviewer and Journal Reviewer. In `index.md`,
-`service.conference` lists years and venues, and `service.journal` lists journal
-names without years. The groups stack on narrow screens. Page content and native
-disclosures work without JavaScript.
+| Area | Includes or layout | Styles in `_sass/` |
+| --- | --- | --- |
+| Palette, typography, section headings, resource links | `section-heading.html`, `resource-link.html` | `_base.scss` |
+| Navigation and profile | `site-header.html`, `profile.html`, `portrait.html`, `icon.html` | `_shell.scss`, `_profile.scss` |
+| Introduction, news, reviewing | `_layouts/home.html`, `news.html`, `service.html` | `_home.scss` |
+| Selected and full publications | `selected-publications.html`, `publication-group.html`, `publication.html`, `publication-details.html` | `_publications.scss` |
+| Projects and teaching | `project.html`, `project-icon.html`, `teaching-item.html` | `_projects.scss`, `_teaching.scss` |
+| Metrics and citations | `publication-stats.html`, `combined-stats.html`, `citation-counts.html` | `_records.scss` |
+| Printed pages | Shared markup | `_print.scss` |
 
-All pages share a 1120px maximum shell, a 200px desktop profile column,
-and a 40px column gap. At 56.25em and below they use one column, with profile links
-following the main content. Horizontal gutters are 24px, or 16px on phones.
-The desktop profile stays in view while scrolling. In very short windows the
-header and profile scroll with the page. The mobile header includes the QZ
-home mark, navigation and theme control, with wrapping for enlarged text.
-Navigation keeps 44px touch targets and 32px desktop controls.
-Citation overviews use compact paper rows and individual pages share the same
-title, source, list and pagination spacing. The theme control updates browser
-chrome from the active CSS canvas color.
-The footer aligns with the main column and has one top separator.
+Edit the partials in `_sass/` and register new ones in `assets/css/main.scss`.
+Jekyll compiles them into a single compressed `/assets/css/main.css`. The asset
+manifest covers the entry point and all partials. Run
+`python3 scripts/update_assets.py --check` to verify it without writing.
 
-CSS tokens define spacing (4/8/12/16/24/32/48px), type, weights (400/500/600),
-radii, and separators. Page titles use 32px on desktop and 28px on phones;
-section headings use 20px/18px, paper and course titles 17px, body text 16px,
-secondary information 13px/14px, and tags 12px. Section gaps are 32px/24px.
-Heading-to-content spacing is 12px. Dividers appear only below the header,
-between adjacent publications or courses, and above the footer; adjacent
-entries have 12px padding on each side of their divider. Section headings,
-news and service use alignment and whitespace instead.
+### Reading and interaction
 
-Paper, Code, and course-material tags share transparent backgrounds, muted
-borders, and a 28px minimum height at every viewport width. Touch devices
-reserve 8px above and below each linked tag for a 44px tap target.
-The publications page initially shows the title, full author list, and venue
-with a 4px gap between lines.
-The full list places resource tags after the venue and the homepage places
-them after the paper title. On phones they start a separate row. Elsewhere tags align
-right when they share that line with text, and align left when they wrap onto
-an empty line. The native script measures the final line after layout and on
-resize. With JavaScript disabled, the browser handles wrapping.
-A native Details disclosure reveals dates, DOIs, citations, and
-the full abstract together, with identical spacing on desktop and mobile.
-Publication statistics use equal-width columns across the main content,
-with at most two columns on narrow phones and venue details expanded on demand.
-Their 20px values and muted 13px labels remain distinct from page headings.
-The citation overview pairs its two metrics with a wrapping source/date line.
-The homepage introduction contains no citation metrics. Scholar visibility still
-uses the shared feature switch. Decorative number circles and timeline
-markers are removed.
+The name and role come from `_data/profile.yml`. One portrait serves all
+screen sizes. At 56.25em and below, the homepage places the portrait and
+profile links above the introduction. Other pages move the profile below
+the main content. The teaching page groups courses by institution and
+shows a shared department once when it applies to every course.
 
-Email uses the single `email` field in `_data/profile.yml`.
-With JavaScript, clicking Copy email in the profile
-copies the address and displays confirmation through one full-row
-control, without a trailing arrow. Its tooltip and accessible name expose the
-full address. Copying tries the Clipboard
-API and then selection-based copying; if both fail, the address is shown for
-manual copying. Without JavaScript, the Email link opens the mail handler.
+The introduction and abstracts use a serif font with a 69ch line limit.
+Container queries move resource links to the side when their own section
+has room. The default layout stacks them beneath the text. Tags keep a
+28px minimum height with extra touch space on coarse pointers. Paper details
+and venue counts use native HTML disclosures.
 
-Platform icons use brand colors, including Scholar blues, arXiv red and ORCID
-green. Email uses the Chengheng theme accent. GitHub uses its monochrome mark.
-Semantic Scholar, arXiv and ORCID use lighter tints in dark mode, and GitHub uses white.
-The color references are maintained in [Simple Icons metadata](https://github.com/simple-icons/simple-icons/blob/develop/data/simple-icons.json).
-
-Social metadata uses the existing portrait; the sitemap contains content pages
-only. Maintenance scripts and tests are excluded from the published output.
+The small `assets/js/site.js` handles theme changes and email copying.
+The theme follows system appearance until a visitor selects an override.
+The email control falls back to showing the address if copying fails.
+With JavaScript disabled, the original email link opens the mail handler.
+All publications, projects, and course materials remain accessible.

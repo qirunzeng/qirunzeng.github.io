@@ -1,0 +1,25 @@
+.teaching-list { container-type: inline-size; }
+.teaching-unit { font-size: var(--meta); color: var(--muted); }
+.teaching-group > .teaching-unit { margin: -.625rem 0 1.25rem; }
+.teaching-item {
+  display: grid;
+  gap: .375rem 1rem;
+}
+.teaching-item .teaching-unit { margin-top: .25rem; }
+.teaching-item__links { margin-top: .25rem; }
+@container (min-width: 31rem) {
+  .teaching-item {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .teaching-item__links { grid-column: 2; }
+}
+@container (min-width: 40rem) {
+  .teaching-item { grid-template-columns: 6.5rem minmax(0, 1fr) auto; }
+  .teaching-item__links {
+    grid-column: 3;
+    align-self: start;
+    max-width: 12rem;
+    margin: 0;
+  }
+}

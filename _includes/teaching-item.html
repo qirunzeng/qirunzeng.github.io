@@ -1,16 +1,17 @@
 <article class="teaching-item">
-  <p class="teaching-item__term">{{ include.item.term }}</p>
+  <p class="teaching-item__term">{{ include.item.term | escape }}</p>
   <div class="teaching-item__body">
-    <h2>{{ include.item.course }}</h2>
-    <p>{{ include.item.institution }}</p>
-    <p class="teaching-item__unit">{{ include.item.unit }}</p>
-    {% if include.item.links %}
-      <p class="teaching-item__links">
-        {% for link in include.item.links %}
-          <a class="tag" href="{{ link.url | relative_url }}" aria-label="{{ link.label | escape }} for {{ include.item.course | escape }}, {{ include.item.term | escape }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
-        {% endfor %}
-      </p>
-    {% endif %}
+    <h3>{{ include.item.course | escape }}</h3>
+    {% unless include.unit_count == 1 %}
+      <p class="teaching-unit">{{ include.item.unit | escape }}</p>
+    {% endunless %}
   </div>
+  {% if include.item.links %}
+    {% assign course_context = include.item.course | append: ", " | append: include.item.term %}
+    <div class="teaching-item__links resource-links">
+      {% for link in include.item.links %}
+        {% include resource-link.html url=link.url label=link.label context=course_context %}
+      {% endfor %}
+    </div>
+  {% endif %}
 </article>
-

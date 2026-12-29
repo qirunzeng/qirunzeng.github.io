@@ -13,35 +13,9 @@ description: "Research publications by Qirun Zeng."
 
   {% include publication-note.html %}
 
-  <div class="publication-sequence publication-sequence--full">
-    {% if site.data.publications.conference and site.data.publications.conference != empty %}
-      <section class="publication-group" aria-labelledby="conference-heading">
-        <h2 id="conference-heading">Conference Proceedings</h2>
-        {% for paper in site.data.publications.conference %}
-          {% if paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endif %}
-        {% endfor %}
-        {% for paper in site.data.publications.conference %}
-          {% unless paper.pin_to_top %}{% include publication.html paper=paper extended=true %}{% endunless %}
-        {% endfor %}
-      </section>
-    {% endif %}
-
-    {% if site.data.publications.journal and site.data.publications.journal != empty %}
-      <section class="publication-group" aria-labelledby="journal-heading">
-        <h2 id="journal-heading">Journal Articles</h2>
-        {% for paper in site.data.publications.journal %}
-          {% include publication.html paper=paper extended=true %}
-        {% endfor %}
-      </section>
-    {% endif %}
-
-    {% if site.data.publications.preprints and site.data.publications.preprints != empty %}
-      <section class="publication-group" aria-labelledby="preprints-heading">
-        <h2 id="preprints-heading">Preprints</h2>
-        {% for paper in site.data.publications.preprints %}
-          {% include publication.html paper=paper extended=true %}
-        {% endfor %}
-      </section>
-    {% endif %}
+  <div class="publication-sequence">
+    {% include publication-group.html id="conference" title="Conference Proceedings" papers=site.data.publications.conference %}
+    {% include publication-group.html id="journal" title="Journal Articles" papers=site.data.publications.journal %}
+    {% include publication-group.html id="preprints" title="Preprints" papers=site.data.publications.preprints %}
   </div>
 </section>
